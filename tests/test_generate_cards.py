@@ -361,3 +361,15 @@ def test_generate_cards_availability_no_summary(run, availability_calls, monkeyp
     assert card["availability"] == first["availability"], "the old availability should be kept"
     old_hash = first["availability_hash"]
     assert card["availability_hash"] == old_hash, "the old hash should be kept"
+
+
+# -------------------------------------------------------------------------- size
+
+
+# FIXME: Need to drop once mirdata's indexes have dataset_size_bytes; read size from the index then
+def test_generate_cards_size_kept(run, tmp_path):
+    first = run()
+    assert first["size"] is None, "a new card should have no size"
+    edit_card(tmp_path, lambda card: card.update(size=123))
+    card = run()
+    assert card["size"] == 123, "a size already on the card should be kept"

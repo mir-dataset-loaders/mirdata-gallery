@@ -11,6 +11,7 @@ tasks:
 availability:
   audio: not available
   annotations: not available
+size: 616882296
 stats:
   computed:
     mode: local

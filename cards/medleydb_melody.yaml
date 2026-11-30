@@ -10,6 +10,7 @@ tasks:
 availability:
   audio: on request
   annotations: on request
+size: 3906679527
 stats:
   computed:
     mode: local

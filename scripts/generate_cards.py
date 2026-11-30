@@ -9,8 +9,8 @@ LLM fields and the stats are recomputed only when needed: the summary when the
 loader docstring or the card's tasks changed, the availability when the
 loader's download links, note or docstring changed, the stats when the dataset
 index changed (recorded in the card: summary_hash, availability_hash and
-stats.computed.index). Datasets whose stats need a local run are listed at the
-end.
+stats.computed.index). The size is kept from the old card. Datasets whose stats
+need a local run are listed at the end.
 
 Usage:
     python scripts/generate_cards.py                     # every dataset -> cards/
@@ -140,7 +140,8 @@ def generate(names, output_dir, options):
             runs and each card keeps what it has (or gets null).
             stats, force_stats, local, datasets_dir, fetch_root: see
             update_stats(); stats False keeps every card's stats as they are.
-            Remote runs use the limits in stats/remote.py.
+            Remote runs use the limits in stats/remote.py. The size is always
+            kept from the old card (null for a new card).
 
     Returns:
         tuple: (written, skipped): the names written, and {name: reason} for
@@ -169,6 +170,8 @@ def generate(names, output_dir, options):
             card["availability"], card["availability_hash"], availability_status = (
                 update_availability(ds, old, options)
             )
+            # FIXME: Need to drop once mirdata's indexes have dataset_size_bytes; read size from the index then
+            card["size"] = old.get("size")
         except ModuleNotFoundError as e:
             missing = str(e).replace("No module named ", "").strip("'")
             skipped[name] = f"missing library: {missing}"

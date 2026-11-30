@@ -9,6 +9,7 @@ tasks:
 availability:
   audio: public
   annotations: public
+size: 659177993
 stats:
   computed:
     mode: local

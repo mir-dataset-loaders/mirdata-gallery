@@ -1,6 +1,6 @@
 // Combine mode: the panel of several datasets together. combine-panel.js builds the
 // panel; these functions work out its text from each card's facts (gallery.py,
-// combine_facts: tracks, seconds, sample_rates, tasks, notes) and its plots
+// combine_facts: tracks, seconds, sample_rates, size, tasks, notes) and its plots
 // pooled from each card's (gallery.py, plot_grid; charts.js draws them).
 (function () {
     const GROUPED = new Intl.NumberFormat("en-US"); // 1,000
@@ -15,6 +15,17 @@
         return seconds >= 3600 ? `${(seconds / 3600).toFixed(1)} hours` : `${(seconds / 60).toFixed(1)} min`;
     }
 
+    // '3.3 GB' in decimal units (as gallery.py's size_text)
+    const SIZE_UNITS = ["B", "kB", "MB", "GB", "TB"];
+    function sizeText(size) {
+        let unit = 0;
+        while (Number(size.toFixed(1)) >= 1000 && unit < SIZE_UNITS.length - 1) {
+            size /= 1000;
+            unit++;
+        }
+        return `${size.toFixed(1)} ${SIZE_UNITS[unit]}`;
+    }
+
     // The At a glance rows of a combination, as [label, value] pairs. A value
     // adds up (or lists) what the datasets know, and says how many know it when
     // not all do; null when none does.
@@ -25,6 +36,7 @@
         const tracks = known("tracks");
         const rates = known("sample_rates");
         const seconds = known("seconds");
+        const sizes = known("size");
         const withTasks = facts.filter((f) => f.tasks.length);
         const tasks = [...new Set(withTasks.flatMap((f) => f.tasks))];
         // most common first, as on a card
@@ -33,6 +45,7 @@
             ["Tracks", tracks.length ? GROUPED.format(sum(tracks)) + coverage(tracks.length, n) : null],
             ["Sample rate", rates.length ? labels.join(", ") + coverage(rates.length, n) : null],
             ["Total duration", seconds.length ? duration(sum(seconds)) + coverage(seconds.length, n) : null],
+            ["Size", sizes.length ? sizeText(sum(sizes)) + coverage(sizes.length, n) : null],
             ["Tasks", tasks.length ? tasks.join(", ") + coverage(withTasks.length, n) : null],
         ];
     }
