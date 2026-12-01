@@ -25,6 +25,10 @@ Welcome! The Mirdata Gallery helps you get to know a dataset before you download
 
 **Not sure where to start?** Click ``ChordData`` under Annotation types, choose and open any dataset you want. Then ⌘/Ctrl-click the next one to see the two together.
 
+.. figure:: img/quickstart.png
+   :alt: Quickstart screenshot
+   :width: 100%
+
 .. note::
 
    The Gallery doesn't support `Event` annotations yet, or anything that comes from metadata, such as `genre`. We'll be adding them soon, so keep an eye out!
@@ -68,19 +72,54 @@ Start with whatever you already know. If you have a dataset in mind, type part o
 If you're looking for a kind of data, the filters on the left can help. Click a filter to turn it on, and click it again to turn it off. **Show all** opens the rest.
 
 - **Annotation types** tell you what annotation type is included in the dataset, such as ``BeatData`` for beats, ``ChordData`` for chords or ``NoteData`` for notes.
-- **Tasks** tell you what the data is useful for, such as Beat Tracking or Chord Recognition.
-- **Licenses** gives you a dataset with the selected licenses.
+
+.. container:: landing-feature
+
+   .. figure:: img/task.png
+      :alt: task screenshot
+      :width: 100%
+
+   .. container:: landing-feature-text
+
+      **Tasks** tell you what the data is useful for, such as Beat Tracking or Chord Recognition.
+
+.. container:: landing-feature
+
+   .. figure:: img/license.png
+      :alt: license screenshot
+      :width: 100%
+
+   .. container:: landing-feature-text
+
+      **Licenses** gives you a dataset with the selected licenses.
+
 
 Each group has its own switch. **AND** keeps only the datasets with everything you picked, and **OR** keeps those with at least one. The default for Annotation types is AND; tasks and licenses is OR.
+
+.. container:: landing-feature
+
+   .. figure:: img/and_or.png
+      :alt: and/or example screenshot
+      :width: 100%
+
+   .. container:: landing-feature-text
+
+      With **AND**, every selected filter must match. With **OR**, at least one selected filter must match.
+
 
 "Showing x of y" tells you how many are left. If you've narrowed things too far, **Clear filters** takes you back to the start.
 
 Look through the list
 ~~~~~~~~~~~~~~~~~~~~~
 
-Your matches appear in the list, with their annotation types, number of tracks and license.
+Your matches appear in the list, with their annotation types, duration of dataset and license.
 
 The colored dots show what annotation types a dataset holds, with one dot per annotation type. The colors come in families: orange for rhythm, green for harmony, blue for pitch, indigo for structure, red for lyrics and yellow for events. Hover over the dots to see their names, or tap them on a touch screen.
+
+.. figure:: img/types.png
+   :alt: types screenshot
+   :width: 80%
+
 
 - **Sort by** orders the list by name or by number of tracks.
 - The two buttons beside it switch between list and icon views, and your browser remembers your choice.

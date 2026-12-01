@@ -1,7 +1,7 @@
-/* The About page (index.rst), the front page: the sections in a reading column */
+/* The About page (index.rst), the front page */
 
 .max-w-prose:has(section#about) {
-    max-width: 820px;
+    max-width: 1200px;
 }
 
 /* "About" only names the browser tab and the header link; the first section has the visible heading */
@@ -95,6 +95,25 @@
     margin-top: 16px;
 }
 
+/* Screenshot and text sit side by side when there is enough room. */
+#content .landing-feature.container {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+    max-width: none;
+    margin: 24px 0;
+    padding: 0;
+}
+
+#content .landing-feature.container>figure {
+    margin: 0;
+}
+
+#content .landing-feature-text.container>p {
+    margin: 0;
+}
+
 /* The note: as large as the page's text (the theme draws notes smaller) */
 #content section#about .admonition.note,
 #content section#about .admonition.note p {
@@ -148,12 +167,18 @@
     }
 }
 
+@media (max-width: 700px) {
+    #content .landing-feature.container {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+}
+
 /* "On this page" beside the text, on a wide window: page.css hides it on the other pages */
 @media (min-width: 1280px) {
     main:has(section#about) {
         display: grid !important;
-        grid-template-columns: minmax(0, 820px) 220px;
-        justify-content: center;
+        grid-template-columns: minmax(0, 1fr) 220px;
         column-gap: 40px;
     }
 
