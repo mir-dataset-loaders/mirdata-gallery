@@ -116,5 +116,4 @@ bibtex: |-
     journal={ICMPC, Seoul, South Korea},
     year={2014}
   }
-license: 'audio files ending with upf or lon: Creative Commons Attribution Non-Commercial
-  4.0 International, audio files ending with qm: http://isophonics.org/SingingVoiceDataset'
+license: CC BY-NC 4.0

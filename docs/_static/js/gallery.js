@@ -7,41 +7,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const cards = Array.from(gallery.querySelectorAll(":scope > section"));
     if (cards.length === 0) return;
 
-    // Helper to group licenses into clean categories (like your brainstorm mockup)
-    function normalizeLicense(raw) {
-        if (!raw) return "Not specified";
-        const text = raw.toLowerCase();
-
-        if (text.includes("not specified") || text.includes("couldn't find") || text.includes("unavailable")) {
-            return "Not specified";
-        }
-        if (text.includes("mit")) {
-            return "MIT";
-        }
-        if (text.includes("zero") || text.includes("cc0") || text.includes("public domain")) {
-            return "CC0 (Public Domain)";
-        }
-        if (text.includes("no derivatives") || text.includes("by-nc-nd")) {
-            return "CC BY-NC-ND 4.0";
-        }
-        if (text.includes("non-commercial") || text.includes("non commercial") || text.includes("noncommercial")) {
-            if (text.includes("share alike") || text.includes("sharealike") || text.includes("sa")) {
-                return "CC BY-NC-SA 4.0";
-            }
-            return "CC BY-NC 4.0";
-        }
-        if (text.includes("share alike") || text.includes("sharealike") || text.includes("by-sa")) {
-            return "CC BY-SA 4.0";
-        }
-        if (text.includes("creative commons") || text.includes("cc by")) {
-            return "CC BY 4.0";
-        }
-        if (text.includes("free of charge") || text.includes("research purposes") || text.includes("pledge") || text.includes("copyright") || text.includes("custom")) {
-            return "Custom / Research only";
-        }
-        return "Other";
-    }
-
     // A dataset's section of the stable mirdata API page (a dataset without a section
     // there lands at the top of the page)
     function docsUrl(name) {
@@ -77,11 +42,10 @@ document.addEventListener("DOMContentLoaded", function () {
             el.getAttribute("data-ann")
         );
 
-        // FIXME: the keyword guess mislabels about 10 licenses (e.g. "submitted" -> MIT)
+        // Card builder normalizes this value beforehand:
         const licenseCell = card.querySelector(".glance-value[data-license]");
-        const rawLicense = licenseCell ? licenseCell.getAttribute("data-license") : "";
-        const license = normalizeLicense(rawLicense);
-        if (licenseCell && rawLicense) licenseCell.textContent = license;
+        const licenseValue = licenseCell ? licenseCell.getAttribute("data-license") : ""; 
+        const license = licenseValue || "Not specified";
         const h2 = card.querySelector("h2");
         let title = card.id;
         if (h2) {

@@ -104,7 +104,4 @@ bibtex: |-
     doi          = {10.5281/zenodo.1324183},
     url          = {https://doi.org/10.5281/zenodo.1324183}
   }
-license: |-
-  The provided datasets are offered free of charge for internal non-commercial use.
-  We do not grant any rights for redistribution or modification. All data collections
-  were gathered by the COFLA team. COFLA 2015. All rights reserved.
+license: CC BY-NC 4.0

@@ -377,10 +377,4 @@ bibtex: |-
     year={2019},
     organization={International Society for Music Information Retrieval (ISMIR)}
   }
-license: |-
-  This dataset is composed of 4 subdatasets. Three of them are Creative Commons Attribution
-  Non Commercial Share Alike 4.0 International and the other one is non-comercial. Details
-  about which license correspond to each subdataset can be found in the following websites:
-
-  * https://zenodo.org/record/2553414#.X_nxnOn7RUI
-  * https://zenodo.org/record/2554044#.X_nw2en7RUI
+license: CC BY-NC-SA 4.0

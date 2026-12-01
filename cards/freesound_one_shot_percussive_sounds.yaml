@@ -44,6 +44,4 @@ bibtex: |-
       booktitle = "Proc. of the IEEE Int. Conf. on Acoustics, Speech and Signal Processing (ICASSP)",
       year = "2020"
   }
-license: |-
-  The dataset is licensed under The Creative Commons Attribution Non Commercial Share Alike 4.0 International.
-  Please check the specific license of each sound by running track.license
+license: CC BY-NC-SA 4.0
