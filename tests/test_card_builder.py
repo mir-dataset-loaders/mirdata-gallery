@@ -130,7 +130,7 @@ def test_clean_text():
 
 
 @pytest.mark.parametrize(
-    ("raw", "expected",)
+    ("raw", "expected"),
     [
         (None, "Not specified"),
         ("Unfortunately we couldn't find the license", "Not specified"),
