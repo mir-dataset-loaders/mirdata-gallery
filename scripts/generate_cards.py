@@ -90,7 +90,7 @@ def update_summary(ds, old, tasks, options):
     summarize = options["summary"]
     old_summary, stored_hash = old.get("summary"), old.get("summary_hash")
     docstring = llm.loader_docstring(ds.name)
-    current = card_utils.summary_hash(docstring, tasks) if docstring else None
+    current = card_utils.inputs_hash(docstring, ", ".join(tasks)) if docstring else None
     if (
         summarize
         and docstring
@@ -119,7 +119,7 @@ def update_availability(ds, old, options):
 
     """
     texts = availability.loader_texts(ds)
-    current = availability.availability_hash(texts)
+    current = card_utils.inputs_hash(*texts.values())
     old_value, stored_hash = old.get("availability"), old.get("availability_hash")
     if options["summary"] and (
         options["force_summary"] or current != stored_hash or not old_value

@@ -6,8 +6,6 @@ a part they hold is public. The parts they don't hold are labelled from words
 in the download note (DOWNLOAD_INFO). Each part gets one of LABELS.
 """
 
-import hashlib
-
 import card_builder
 import llm
 import stats
@@ -57,20 +55,6 @@ def loader_texts(ds):
         "note": card_builder.clean_text(ds._download_info) or "",
         "description": llm.loader_docstring(ds.name) or "",
     }
-
-
-def availability_hash(texts):
-    """Hex SHA-256 of what availability() reads.
-
-    Args:
-        texts (dict): from loader_texts()
-
-    Returns:
-        str: the hash
-
-    """
-    text = "\n\n".join(texts[key] for key in ("links", "note", "description"))
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
 def parse_answer(answer, allowed):

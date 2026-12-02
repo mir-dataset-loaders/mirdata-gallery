@@ -1,14 +1,11 @@
 """scripts/availability.py: the availability card field, with a stand-in model (no LLM is loaded)."""
 
-import re
-
 import mirdata
 import pytest
 
 import llm
 from availability import (
     availability,
-    availability_hash,
     loader_texts,
     note_label,
     parse_answer,
@@ -70,25 +67,6 @@ def test_loader_texts_missing(fake_mirdata, monkeypatch):
     ds = mirdata.initialize("fake_dataset", data_home=DATA_HOME)  # no remotes, no note
     empty = {"links": "", "note": "", "description": ""}
     assert loader_texts(ds) == empty, "missing texts should be empty"
-
-
-# ------------------------------------------------------------- availability_hash
-
-
-def test_availability_hash():
-    hashed = availability_hash(TEXTS)
-    assert re.fullmatch(r"[0-9a-f]{64}", hashed), "the hash should be a SHA-256"
-    assert (
-        availability_hash(dict(TEXTS)) == hashed
-    ), "the same texts should give the same hash"
-
-
-@pytest.mark.parametrize("key", ["links", "note", "description"])
-def test_availability_hash_changes(key):
-    changed = {**TEXTS, key: TEXTS[key] + " Changed."}
-    assert availability_hash(changed) != availability_hash(
-        TEXTS
-    ), f"a changed {key} should change the hash"
 
 
 # ------------------------------------------------------------------ parse_answer

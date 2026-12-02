@@ -44,6 +44,8 @@ INDEXES["1.0"].indexes_dir = RESOURCES
 
 REMOTES = None
 
+DOWNLOAD_INFO = None
+
 LICENSE_INFO = "Creative Commons Attribution 4.0 International"
 
 
@@ -118,6 +120,7 @@ class Dataset(core.Dataset):
             bibtex=BIBTEX,
             indexes=INDEXES,
             remotes=REMOTES,
+            download_info=DOWNLOAD_INFO,
             license_info=LICENSE_INFO,
         )
 
