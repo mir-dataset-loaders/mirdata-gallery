@@ -323,7 +323,7 @@ def test_generate_cards_availability_missing(run, availability_calls, tmp_path):
     assert card["availability"] == ANSWER, "the card should get availability"
 
 
-@pytest.mark.parametrize("change", ["links", "note", "docstring"])
+@pytest.mark.parametrize("change", ["links", "download_info", "docstring"])
 def test_generate_cards_availability_changed(
     run, availability_calls, monkeypatch, change
 ):
@@ -331,7 +331,7 @@ def test_generate_cards_availability_changed(
     availability_calls.clear()
     if change == "links":
         monkeypatch.delitem(fake_dataset_loader.REMOTES, "metadata")
-    elif change == "note":
+    elif change == "download_info":
         monkeypatch.setattr(fake_dataset_loader, "DOWNLOAD_INFO", "Request access.")
     else:
         monkeypatch.setattr(fake_dataset_loader, "__doc__", NEW_DOCSTRING)

@@ -7,10 +7,10 @@ copies of the datasets).
 Every run rebuilds the cheap fields (license, annotations, tasks, bibtex). The
 LLM fields and the stats are recomputed only when needed: the summary when the
 loader docstring or the card's tasks changed, the availability when the
-loader's download links, note or docstring changed, the stats when the dataset
-index changed (recorded in the card: summary_hash, availability_hash and
-stats.computed.index). The size is kept from the old card. Datasets whose stats
-need a local run are listed at the end.
+loader's download links, DOWNLOAD_INFO or docstring changed, the stats when the
+dataset index changed (recorded in the card: summary_hash, availability_hash
+and stats.computed.index). The size is kept from the old card. Datasets whose
+stats need a local run are listed at the end.
 
 Usage:
     python scripts/generate_cards.py                     # every dataset -> cards/
@@ -105,9 +105,10 @@ def update_summary(ds, old, tasks, options):
 def update_availability(ds, old, options):
     """The availability field and its hash for one card.
 
-    It is redone only when the LLM is on and the loader's download links, note
-    or docstring are new or changed (or with force_summary, or when the card
-    has none yet); otherwise the old ones are kept, hand edits included.
+    It is redone only when the LLM is on and the loader's download links,
+    DOWNLOAD_INFO or docstring are new or changed (or with force_summary, or
+    when the card has none yet); otherwise the old ones are kept, hand edits
+    included.
 
     Args:
         ds (mirdata.core.Dataset): the initialized dataset

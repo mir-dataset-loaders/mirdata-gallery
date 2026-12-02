@@ -7,11 +7,11 @@ to-do list.
 
 A card's summary_hash and availability_hash are the inputs_hash of what each
 was made from: the loader docstring and the card's tasks, and the loader's
-download links, note and docstring. generate_cards.py reruns the LLM only when
-these hash differently, so unchanged datasets never cost model time and never
-get a slightly different answer. index_checksum is the checksum mirdata
-publishes with a dataset's index; the card keeps it in stats.computed.index, so
-the stats are recomputed only when the index changes.
+download links, DOWNLOAD_INFO and docstring. generate_cards.py reruns the LLM
+only when these hash differently, so unchanged datasets never cost model time
+and never get a slightly different answer. index_checksum is the checksum
+mirdata publishes with a dataset's index; the card keeps it in
+stats.computed.index, so the stats are recomputed only when the index changes.
 """
 
 import hashlib
