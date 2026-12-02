@@ -10,9 +10,12 @@
         return known < total ? ` (${known} of ${total} datasets)` : "";
     }
 
-    // '6.7 hours' from one hour up, else '23.6 min' (as gallery.py's duration)
+    // '123,537 hours' from 1,000 hours up, '6.7 hours' from one hour up, else
+    // '23.6 min' (as gallery.py's duration)
     function duration(seconds) {
-        return seconds >= 3600 ? `${(seconds / 3600).toFixed(1)} hours` : `${(seconds / 60).toFixed(1)} min`;
+        const hours = seconds / 3600;
+        if (Number(hours.toFixed(1)) >= 1000) return `${GROUPED.format(Math.round(hours))} hours`;
+        return hours >= 1 ? `${hours.toFixed(1)} hours` : `${(seconds / 60).toFixed(1)} min`;
     }
 
     // '3.3 GB' in decimal units (as gallery.py's size_text)

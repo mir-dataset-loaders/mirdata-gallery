@@ -228,11 +228,23 @@ def glance_row(label, value, value_attributes=""):
 
 
 def duration(seconds):
-    """'6.7 hours' from one hour up, else '23.6 min'; None when unknown."""
+    """The Total duration row's value: '123,537 hours', '6.7 hours' or '23.6 min'.
+
+    Args:
+        seconds (float or None): the total duration
+
+    Returns:
+        str or None: whole hours with commas from 1,000 hours up, hours with
+            one decimal from one hour up, else minutes; None when unknown
+
+    """
     if not seconds:
         return None
-    if seconds >= 3600:
-        return f"{seconds / 3600:.1f} hours"
+    hours = seconds / 3600
+    if round(hours, 1) >= 1000:
+        return f"{hours:,.0f} hours"
+    if hours >= 1:
+        return f"{hours:.1f} hours"
     return f"{seconds / 60:.1f} min"
 
 
