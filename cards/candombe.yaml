@@ -9,6 +9,7 @@ tasks:
 availability:
   audio: public
   annotations: public
+size: 659177993
 stats:
   computed:
     mode: local
@@ -60,7 +61,7 @@ stats:
       logs: []
     annotation_errors: {}
 summary_hash: 9df994b6e37f9bdc919210c06c28bec9ababa318857d8f648b1fec88e2ba2fd0
-availability_hash: 1c370617fcf416890457ee89a0279ac94f304eef886e7872aa80f08ff4a4d77a
+availability_hash: 4ed9f48eb3d7e4f1e03115ecd3bc774b10e21813c91019ca016040fda59729d5
 bibtex: |-
   @inproceedings{Nunes2015,
       author = {Leonardo Nunes and Martín Rocamora and Luis Jure and Luiz W. P. Biscainho},

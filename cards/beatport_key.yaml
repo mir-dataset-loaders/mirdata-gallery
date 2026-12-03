@@ -11,6 +11,7 @@ tasks:
 availability:
   audio: public
   annotations: public
+size: 2148737426
 stats:
   computed:
     mode: local
@@ -78,7 +79,7 @@ stats:
       logs: []
     annotation_errors: {}
 summary_hash: 6355e1e5ed0c1d06f15430143c83cc632e3d0005a18d71a471865ccd54b44925
-availability_hash: be48e34b948ed89e50f4640abde5cba8ae16b9e56e1d5baeb4684bf4642a027b
+availability_hash: ce696d80dca1b79a9c412feaf3cad7948ad1ee2f0dfb49b5656bbba13a6434d4
 bibtex: |-
   @phdthesis {3897,
       title = {Tonality Estimation in Electronic Dance Music: A Computational and Musically Informed Examination},

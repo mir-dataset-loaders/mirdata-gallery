@@ -14,6 +14,7 @@ tasks:
 availability:
   audio: not available
   annotations: public
+size: 1489693313
 stats:
   computed:
     mode: local
@@ -231,7 +232,7 @@ stats:
         - error: 'ValueError: Interval start times must be smaller than end times'
           n_tracks: 8
 summary_hash: bba4a990ebe5d42a54c31632d4cee3fbfe1c50952183e155482bd8ae0aa6b8de
-availability_hash: 42aac4597c4e45949d1bf9c2f671bb140c0804e968bdfeae6a37ea530a7a2b17
+availability_hash: 4f3b31fc66c330ecea668efcc73c59ede6b95bde50324f5e24e15e123b4fa492
 bibtex: |-
   @inproceedings{mauch2009beatles,
       title={OMRAS2 metadata project 2009},

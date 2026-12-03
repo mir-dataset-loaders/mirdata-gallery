@@ -94,7 +94,7 @@ Get to know a dataset
 The panel describes one dataset, from top to bottom:
 
 - **Overview:** what the dataset is, in a few sentences.
-- **At a glance:** the number of tracks, sample rate, total duration, license and tasks. A "—" just means we don't know that value yet.
+- **At a glance:** the number of tracks, sample rate, total duration, license, data availability, data size, and tasks. A "—" just means we don't know that value yet.
 - **Annotation types:** click one to see only its charts, or ⌘/Ctrl-click to choose several. Click it again to bring everything back.
 - **Statistics:** charts of the audio and annotations, explained in the next section. The **⤢** button opens them larger, and **×**, Esc or a click outside closes them.
 - **BibTeX Citation:** open this to get the dataset's reference. If you use the data, please cite it. The people who made it will appreciate it.
@@ -187,7 +187,7 @@ Compare datasets
 
 Want to see several datasets together? Switch on **Combine** above the list, or ⌘/Ctrl-click a dataset. The dataset you were looking at joins first, and then each click adds or removes one.
 
-- **At a glance:** tracks and total duration add up, and sample rates and tasks are gathered together. If only some datasets know a value, you'll see "(2 of 3 datasets)" beside it. Licenses aren't combined, so please check each dataset's own.
+- **At a glance:** tracks, size, and total duration add up, and sample rates and tasks are gathered together. If only some datasets know a value, you'll see "(2 of 3 datasets)" beside it. Licenses aren't combined, so please check each dataset's own.
 - **Statistics:** charts of the same annotation type are merged, with one color per dataset. The name chips above them work as the legend, and hovering shows each dataset's count. A line like ``2 of 3 · BeatData`` tells you how many datasets are in that chart.
 - **Focus:** click a name to see only that dataset's part, and click it again to see them all. **×** removes a dataset. Clicking an annotation type and **⤢** work here too.
 - **Choices:** if a dataset has several annotations of one type, as Billboard does for chords, **⇄ sources** lets you choose which one it adds. The others get their own charts.

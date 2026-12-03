@@ -10,6 +10,7 @@ tasks:
 availability:
   audio: public
   annotations: public
+size: 11310365572
 stats:
   computed:
     mode: local
@@ -46,7 +47,7 @@ stats:
       logs: []
     annotation_errors: {}
 summary_hash: edfa1e22a9f87e5ba813909ab392bc34b4936bb2140b0577d8226d89cff6290b
-availability_hash: 4782c8995b65a665ccff44e0826654efcb0b043adb819ca03512691605af1a31
+availability_hash: 87bda081694fb2da50cf27f603c9e89a0ae6c87b6593c4d498f6416da635117f
 bibtex: |-
   @inproceedings{lostanlen2019ismir,
       title={Deep Convolutional Networks in the Pitch Spiral for Musical Instrument Recognition},

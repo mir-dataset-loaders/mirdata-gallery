@@ -20,6 +20,7 @@ FIELDS = [
     "annotations",
     "tasks",
     "availability",
+    "size",
     "stats",
     "summary_hash",
     "availability_hash",
@@ -258,6 +259,10 @@ def check_card(card, name):
     assert parts == AVAILABILITY_PARTS, "availability should have audio and annotations"
     unknown = set(labels.values()) - AVAILABILITY_LABELS
     assert not unknown, f"availability should only use known labels, not {unknown}"
+    size = card["size"]
+    # null until the card gets a size: a new card starts with none
+    is_bytes = type(size) is int and size > 0
+    assert size is None or is_bytes, "size should be a positive number of bytes, or null"
     hashed = str(card["availability_hash"])
     assert SHA256.fullmatch(hashed), "availability_hash should be a SHA-256"
     assert isinstance(card["stats"], dict), "stats should be computed"

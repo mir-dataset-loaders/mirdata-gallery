@@ -9,6 +9,7 @@ tasks:
 availability:
   audio: on request
   annotations: public
+size: 122090690037
 stats:
   computed:
     mode: local
@@ -56,7 +57,7 @@ stats:
     status: error
     error: 'ValueError: cannot convert float NaN to integer'
 summary_hash: 55ef8ad2405ed7349fe11aca6f4633ee62c3943540c893c1236b378724726b5b
-availability_hash: 413a8233f6faa149e44c245b01508ae1e9bfa61d79c733e5abf831fb9bfd836b
+availability_hash: b1647709d658283d23bbd3f3063fe7a730874e8dc62b4d947693fce93934abdf
 bibtex: |-
   @article{jazz-trio-database
       title = {Jazz Trio Database: Automated Annotation of Jazz Piano Trio Recordings Processed Using Audio Source Separation},

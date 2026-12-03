@@ -11,6 +11,7 @@ tasks:
 availability:
   audio: public
   annotations: public
+size: 75880000
 stats:
   computed:
     mode: local
@@ -79,7 +80,7 @@ stats:
       logs: []
     annotation_errors: {}
 summary_hash: e4191e265773fe1768a1d104d3ba3ef419744972e34e0782fc12ae99d84ae5ac
-availability_hash: 6023c4d06fd3bda5d361e60ce27306fd6ead0ee07a73889f1ca7c891ec6d4698
+availability_hash: cd7fb98a7245c2a5fe269ead3a153dc5f44f63430daec0a0d209930a27f67b2b
 bibtex: |-
   @techreport{bittner2021vocadito,
         title={vocadito: A dataset of solo vocals with $f_0$, note, and lyric annotations},

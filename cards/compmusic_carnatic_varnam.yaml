@@ -12,6 +12,7 @@ tasks:
 availability:
   audio: public
   annotations: public
+size: 250068168
 stats:
   computed:
     mode: local
@@ -161,7 +162,7 @@ stats:
       logs: []
     annotation_errors: {}
 summary_hash: 75e9bc3e2a79b91db0bc8542d7174bf8f56ac16079a67f72314ae48f391d22b3
-availability_hash: 5b2abe2e9ec283e1a8d7c9e7b8044cba4d79862cd744c0879a10f86b437fe99e
+availability_hash: 675e4fcc1b618be7f13d2010c57ed060c9c2ba1d04d49f7be8ffc68d496f2475
 bibtex: |-
   @dataset{koduri_g_k_2014_1257118,
     author       = {Koduri, G. K. and

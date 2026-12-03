@@ -11,6 +11,7 @@ tasks:
 availability:
   audio: not available
   annotations: public
+size: 11355724960
 stats:
   computed:
     mode: local
@@ -445,7 +446,7 @@ stats:
         - error: 'ValueError: Interval start times must be smaller than end times'
           n_tracks: 1
 summary_hash: 5384918d252f26b221fdf46706ac5a2579cc5a1e5ba4df9c36be04035a1fc5c2
-availability_hash: 0718246979f6e966987bea00f2182bfc4aa807749548fa1d0cc89f419522f8da
+availability_hash: 068d7dc71a67a49d3c122d1b16f94016cf1cc84de644e258a5a778055099c4e6
 bibtex: |-
   @inproceedings{burgoyne_billboard,
   author = {Burgoyne, John Ashley and Wild, Jonathan and Fujinaga, Ichiro},

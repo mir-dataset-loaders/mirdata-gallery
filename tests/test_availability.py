@@ -1,16 +1,13 @@
 """scripts/availability.py: the availability card field, with a stand-in model (no LLM is loaded)."""
 
-import re
-
 import mirdata
 import pytest
 
 import llm
 from availability import (
     availability,
-    availability_hash,
+    download_info_label,
     loader_texts,
-    note_label,
     parse_answer,
 )
 import fake_dataset_loader
@@ -18,7 +15,7 @@ from fake_dataset_loader import DATA_HOME
 
 TEXTS = {
     "links": "audio: audio.zip",
-    "note": "Request access.",
+    "download_info_note": "Request access.",
     "description": "A dataset.",
 }
 
@@ -58,7 +55,8 @@ def test_loader_texts(fake_remotes):
     assert (
         texts["links"] == links
     ), "links should be one 'key: filename' line per remote"
-    assert texts["note"] == "Request access here.", "the note should be tidied"
+    note = texts["download_info_note"]
+    assert note == "Request access here.", "the DOWNLOAD_INFO should be tidied"
     docstring = llm.loader_docstring("fake_dataset")
     assert (
         texts["description"] == docstring
@@ -67,28 +65,10 @@ def test_loader_texts(fake_remotes):
 
 def test_loader_texts_missing(fake_mirdata, monkeypatch):
     monkeypatch.setattr(fake_dataset_loader, "__doc__", None)
-    ds = mirdata.initialize("fake_dataset", data_home=DATA_HOME)  # no remotes, no note
-    empty = {"links": "", "note": "", "description": ""}
+    # no remotes, no DOWNLOAD_INFO
+    ds = mirdata.initialize("fake_dataset", data_home=DATA_HOME)
+    empty = {"links": "", "download_info_note": "", "description": ""}
     assert loader_texts(ds) == empty, "missing texts should be empty"
-
-
-# ------------------------------------------------------------- availability_hash
-
-
-def test_availability_hash():
-    hashed = availability_hash(TEXTS)
-    assert re.fullmatch(r"[0-9a-f]{64}", hashed), "the hash should be a SHA-256"
-    assert (
-        availability_hash(dict(TEXTS)) == hashed
-    ), "the same texts should give the same hash"
-
-
-@pytest.mark.parametrize("key", ["links", "note", "description"])
-def test_availability_hash_changes(key):
-    changed = {**TEXTS, key: TEXTS[key] + " Changed."}
-    assert availability_hash(changed) != availability_hash(
-        TEXTS
-    ), f"a changed {key} should change the hash"
 
 
 # ------------------------------------------------------------------ parse_answer
@@ -109,11 +89,11 @@ def test_parse_answer_unknown():
     ), "a value not allowed, or a missing part, should be unknown"
 
 
-# -------------------------------------------------------------------- note_label
+# ----------------------------------------------------------- download_info_label
 
 
 @pytest.mark.parametrize(
-    "note, label",
+    "download_info_note, label",
     [
         ("Go to Zenodo and request access.", "on request"),
         ("The audio files are not available for download.", "not available"),
@@ -124,8 +104,9 @@ def test_parse_answer_unknown():
         ("", "unknown"),
     ],
 )
-def test_note_label(note, label):
-    assert note_label(note) == label, f"{note!r} should be {label}"
+def test_download_info_label(download_info_note, label):
+    found = download_info_label(download_info_note)
+    assert found == label, f"{download_info_note!r} should be {label}"
 
 
 # ------------------------------------------------------------------ availability
@@ -136,7 +117,7 @@ def test_availability_without_links(model):
     found = availability("fake_dataset", {**TEXTS, "links": ""})
     assert fake.questions == [], "without download links the LLM should not be asked"
     expected = {"audio": "on request", "annotations": "on request"}
-    assert found == expected, "every part should get the note's label"
+    assert found == expected, "every part should get DOWNLOAD_INFO's label"
 
 
 @pytest.mark.parametrize(

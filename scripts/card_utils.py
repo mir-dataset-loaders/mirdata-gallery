@@ -5,12 +5,13 @@ same way no matter which script wrote it last. generate_cards.py and
 local/compute_stats_local.py also share the dataset choice and the closing
 to-do list.
 
-A card's summary_hash is the SHA-256 of what its summary was made from: the
-loader docstring and the card's tasks. generate_cards.py reruns the LLM only
-when these hash differently, so unchanged datasets never cost model time and
-never get a slightly different summary. index_checksum is the checksum mirdata
-publishes with a dataset's index; the card keeps it in stats.computed.index, so
-the stats are recomputed only when the index changes.
+A card's summary_hash and availability_hash are the inputs_hash of what each
+was made from: the loader docstring and the card's tasks, and the loader's
+download links, DOWNLOAD_INFO and docstring. generate_cards.py reruns the LLM
+only when these hash differently, so unchanged datasets never cost model time
+and never get a slightly different answer. index_checksum is the checksum
+mirdata publishes with a dataset's index; the card keeps it in
+stats.computed.index, so the stats are recomputed only when the index changes.
 """
 
 import hashlib
@@ -72,13 +73,20 @@ _CardDumper.add_representer(list, _list_presenter)
 _CardDumper.add_representer(dict, _dict_presenter)
 
 
-# --- summary hash and index checksum ------------------------------------------
+# --- inputs hash and index checksum -------------------------------------------
 
 
-def summary_hash(docstring, tasks):
-    """Hex SHA-256 of the LLM's inputs: the loader docstring and the card's tasks."""
-    text = docstring + "\n" + ", ".join(tasks)
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+def inputs_hash(*texts):
+    """Hex SHA-256 of the texts an LLM field is made from.
+
+    Args:
+        *texts (str): the texts, always in the same order
+
+    Returns:
+        str: the hash
+
+    """
+    return hashlib.sha256("\n".join(texts).encode("utf-8")).hexdigest()
 
 
 def index_checksum(ds):

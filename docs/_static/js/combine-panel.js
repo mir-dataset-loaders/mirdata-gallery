@@ -63,12 +63,27 @@ window.mirdataCombinePanel = function (shared) {
         }
     });
 
+    // A slot's colour as CSS rules (combine.js, colourOf), added the first time
+    // a dataset gets that slot: combine-c<slot> for its pieces of the plots and
+    // its dot, and its focused chip's text
+    const colourSheet = document.head.appendChild(document.createElement("style")).sheet;
+    const painted = new Set();
+    function paint(slot) {
+        if (painted.has(slot)) return;
+        painted.add(slot);
+        const { fill, ink } = mirdataCombine.colourOf(slot);
+        colourSheet.insertRule(`.combine-c${slot} { fill: ${fill}; background-color: ${fill}; }`);
+        colourSheet.insertRule(`.combine-chip.focused.combine-c${slot} { color: ${ink}; }`);
+    }
+
     // A dataset joins the combination with the first free colour, and leaves it
     // with its colour, free for the next one to join; the others keep theirs.
     // The focused one leaving takes the focus with it: the plots stack again;
     // its picks go with it too.
     function join(item) {
-        combine.colours.set(item, mirdataCombine.nextColour([...combine.colours.values()]));
+        const slot = mirdataCombine.nextColour([...combine.colours.values()]);
+        paint(slot);
+        combine.colours.set(item, slot);
         combine.selected.push(item);
     }
 
@@ -136,7 +151,7 @@ window.mirdataCombinePanel = function (shared) {
         const slots = datasets.map((d) => d.slot);
         const chips = selected
             .map((d, i) => {
-                const colour = `combine-${slots[i] == null ? "other" : `c${slots[i]}`}`;
+                const colour = `combine-c${slots[i]}`;
                 const focused = combine.focus === d;
                 return (
                     `<span class="combine-chip${focused ? ` focused ${colour}` : ""}">` +
