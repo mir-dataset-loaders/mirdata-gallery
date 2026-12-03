@@ -81,7 +81,7 @@ If you're looking for a kind of data, the filters on the left can help. Click a 
 
    .. container:: landing-feature-text
 
-      **Tasks** tell you what the data is useful for, such as Beat Tracking or Chord Recognition.
+      - **Tasks** tell you what the data is useful for, such as Beat Tracking or Chord Recognition.
 
 .. container:: landing-feature
 
@@ -91,7 +91,7 @@ If you're looking for a kind of data, the filters on the left can help. Click a 
 
    .. container:: landing-feature-text
 
-      **Licenses** gives you a dataset with the selected licenses.
+     - **Licenses** gives you a dataset with the selected licenses.
 
 
 Each group has its own switch. **AND** keeps only the datasets with everything you picked, and **OR** keeps those with at least one. The default for Annotation types is AND; tasks and licenses is OR.
@@ -111,14 +111,20 @@ Each group has its own switch. **AND** keeps only the datasets with everything y
 
 Look through the list
 ~~~~~~~~~~~~~~~~~~~~~
-
 Your matches appear in the list, with their annotation types, duration of dataset and license.
 
-The colored dots show what annotation types a dataset holds, with one dot per annotation type. The colors come in families: orange for rhythm, green for harmony, blue for pitch, indigo for structure, red for lyrics and yellow for events. Hover over the dots to see their names, or tap them on a touch screen.
+.. container:: landing-feature
 
-.. figure:: img/types.png
-   :alt: types screenshot
-   :width: 80%
+   .. figure:: img/types.png
+      :alt: types screenshot
+      
+   .. container:: landing-feature-text
+
+
+
+      - The colored dots show what annotation types a dataset holds, with one dot per annotation type.
+      - The colors come in families: orange for rhythm, green for harmony, blue for pitch, indigo for structure, red for lyrics and yellow for events. Hover over the dots to see their names, or tap them on a touch screen.
+
 
 
 - **Sort by** orders the list by name or by number of tracks.
@@ -127,17 +133,55 @@ The colored dots show what annotation types a dataset holds, with one dot per an
 Click any dataset to open it in the panel beside the list. If you'd like more room for either one, drag the bar between them, and double-click it to reset. On a small screen, the panel sits below the list instead.
 
 
-Get to know a dataset
-~~~~~~~~~~~~~~~~~~~~~
+Explore datasets
+~~~~~~~~~~~~~~~~
 
 The panel describes one dataset, from top to bottom:
 
-- **Overview:** what the dataset is, in a few sentences.
-- **At a glance:** the number of tracks, sample rate, total duration, license, data availability, data size, and tasks. A "—" just means we don't know that value yet.
-- **Annotation types:** click one to see only its charts, or ⌘/Ctrl-click to choose several. Click it again to bring everything back.
-- **Statistics:** charts of the audio and annotations, explained in the next section. The **⤢** button opens them larger, and **×**, Esc or a click outside closes them.
-- **BibTeX Citation:** open this to get the dataset's reference. If you use the data, please cite it. The people who made it will appreciate it.
-- **Try it with mirdata:** code you can copy. It picks a random track and lists the annotations it offers, with the type of each beside it. You'll need to download the dataset first, and the `mirdata documentation <https://mirdata.readthedocs.io>`_ shows you how.
+
+.. container:: landing-feature
+
+   .. figure:: img/overview.png
+      :alt: Overview, at-a-glance details, and annotation types in a dataset panel
+      :width: 100%
+
+   .. container:: landing-feature-text
+
+      - **Overview:** what the dataset is, in a few sentences.
+      - **At a glance:** the number of tracks, sample rate, total duration, license, data availability, data size, and tasks. A "—" just means we don't know that value yet.
+      - **Annotation types:** click one to see only its charts, or ⌘/Ctrl-click to choose several. Click it again to bring everything back.
+      - **Statistics:** charts of the audio and annotations, explained in the next section. The **⤢** button opens them larger, and **×**, Esc or a click outside closes them.
+
+.. container:: landing-feature
+
+   .. figure:: img/bibtex.png
+      :alt: Bibtex and code for mirdata
+      :width: 100%
+
+   .. container:: landing-feature-text
+
+      - **BibTeX Citation:** open this to get the dataset's reference. If you use the data, please cite it. The people who made it will appreciate it.
+      - **Try it with mirdata:** code you can copy. It picks a random track and lists the annotations it offers, with the type of each beside it. You'll need to download the dataset first, and the `mirdata documentation <https://mirdata.readthedocs.io>`_ shows you how.
+
+To compare several datasets, switch on **Combine** above the list, or ⌘/Ctrl-click a dataset. The dataset you were looking at joins first, and then each click adds or removes one.
+
+
+.. container:: landing-feature
+   
+   .. figure:: img/short_video.gif
+      :alt: combine datasets
+      :width: 100%
+
+   .. container:: landing-feature-text
+
+   - **At a glance:** tracks, size, and total duration add up, and sample rates and tasks are gathered together. If only some datasets know a value, you'll see "(2 of 3 datasets)" beside it. Licenses aren't combined, so please check each dataset's own.
+   - **Statistics:** charts of the same annotation type are merged, with one color per dataset. The name chips above them work as the legend, and hovering shows each dataset's count. A line like ``2 of 3 · BeatData`` tells you how many datasets are in that chart.
+   - **Focus:** click a name to see only that dataset's part, and click it again to see them all. **×** removes a dataset. Clicking an annotation type and **⤢** work here too.
+   - **Choices:** if a dataset has several annotations of one type, as Billboard does for chords, **⇄ sources** lets you choose which one it adds. The others get their own charts.
+   - **Separate charts:** charts that can't be merged, such as ones in different units, stay separate, with the dataset's name on each.
+   - **Hidden datasets:** if a filter hides a dataset you chose, "Hidden by the filters" tells you, and it returns when you clear the filter.
+
+Switch Combine off whenever you like to return to the last dataset you clicked. This clears your combination, so you'll start fresh next time.
 
 Read the charts
 ~~~~~~~~~~~~~~~
@@ -221,19 +265,6 @@ Instrument
 
 - **Instruments:** which instruments the tracks are labeled with, taken from the dataset's metadata rather than an annotation file. The labels are written exactly as the dataset writes them, so some are short codes, such as ``gel`` or ``V``. A track with several instruments counts once for each. If a dataset gives each instrument a score, as OpenMIC-2018 does, only instruments scored 0.5 or higher count.
 
-Compare datasets
-~~~~~~~~~~~~~~~~
-
-Want to see several datasets together? Switch on **Combine** above the list, or ⌘/Ctrl-click a dataset. The dataset you were looking at joins first, and then each click adds or removes one.
-
-- **At a glance:** tracks, size, and total duration add up, and sample rates and tasks are gathered together. If only some datasets know a value, you'll see "(2 of 3 datasets)" beside it. Licenses aren't combined, so please check each dataset's own.
-- **Statistics:** charts of the same annotation type are merged, with one color per dataset. The name chips above them work as the legend, and hovering shows each dataset's count. A line like ``2 of 3 · BeatData`` tells you how many datasets are in that chart.
-- **Focus:** click a name to see only that dataset's part, and click it again to see them all. **×** removes a dataset. Clicking an annotation type and **⤢** work here too.
-- **Choices:** if a dataset has several annotations of one type, as Billboard does for chords, **⇄ sources** lets you choose which one it adds. The others get their own charts.
-- **Separate charts:** charts that can't be merged, such as ones in different units, stay separate, with the dataset's name on each.
-- **Hidden datasets:** if a filter hides a dataset you chose, "Hidden by the filters" tells you, and it returns when you clear the filter.
-
-Switch Combine off whenever you like to return to the last dataset you clicked. This clears your combination, so you'll start fresh next time.
 
 
 That's the whole tour. Enjoy exploring the datasets!
