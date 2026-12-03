@@ -52,19 +52,14 @@ def build_card(ds, stats=None):
     }
 
 def license(ds):
-    """Return the dataset's license as a normalized gallery label."""
-    return normalize_license(clean_text(getattr(ds, "_license_info", "Not specified")))
-
-
-def normalize_license(raw):
-    """Reduce mirdata's license text to the label used by the gallery."""
+    """Return the dataset's license as a parsed gallery label."""
+    raw = clean_text(getattr(ds, "_license_info", "Not specified"))
     if not raw:
         return "Not specified"
     text = raw.lower()
-
     if any(term in text for term in ("not specified", "couldn't find", "unavailable")):
-        return "Not specified"
-    if re.search(r"\bmit\b", text): #looks for the word mit / (mit) separated by non-letter char
+        return "Unavailable"
+    if re.search(r"\bmit\b", text):
         return "MIT"
     if any(term in text for term in ("zero", "cc0", "creative commons 0", "public domain")):
         return "CC0 (Public Domain)"
@@ -80,7 +75,7 @@ def normalize_license(raw):
         return "CC BY 4.0"
     if any(
         term in text
-        for term in ("free of charge", "research purposes", "pledge", "copyright", "custom")
+        for term in ("free of charge", "research purposes", "pledge", "custom")
     ):
         return "Custom / Research only"
     return "Other"
