@@ -5,15 +5,15 @@ import pytest
 
 import llm
 from availability import (
-    availability,
+    collect_availability_info,
     download_info_label,
-    loader_texts,
+    get_availability,
     parse_answer,
 )
 import fake_dataset_loader
 from fake_dataset_loader import DATA_HOME
 
-TEXTS = {
+INFO = {
     "links": "audio: audio.zip",
     "download_info_note": "Request access.",
     "description": "A dataset.",
@@ -44,31 +44,31 @@ def model(monkeypatch):
     return use
 
 
-# ------------------------------------------------------------------ loader_texts
+# ----------------------------------------------------- collect_availability_info
 
 
-def test_loader_texts(fake_remotes):
+def test_collect_availability_info(fake_remotes):
     ds = mirdata.initialize("fake_dataset", data_home=DATA_HOME)
     ds._download_info = "\n    Request access here.  \n"
-    texts = loader_texts(ds)
+    info = collect_availability_info(ds)
     links = "audio: audio.zip\nannotations: annotations.zip\nmetadata: metadata.csv"
+    assert info["links"] == links, "links should be one 'key: filename' line per remote"
+    download_info_note = info["download_info_note"]
     assert (
-        texts["links"] == links
-    ), "links should be one 'key: filename' line per remote"
-    note = texts["download_info_note"]
-    assert note == "Request access here.", "the DOWNLOAD_INFO should be tidied"
+        download_info_note == "Request access here."
+    ), "the DOWNLOAD_INFO should be tidied"
     docstring = llm.loader_docstring("fake_dataset")
     assert (
-        texts["description"] == docstring
+        info["description"] == docstring
     ), "description should be the loader docstring"
 
 
-def test_loader_texts_missing(fake_mirdata, monkeypatch):
+def test_collect_availability_info_missing(fake_mirdata, monkeypatch):
     monkeypatch.setattr(fake_dataset_loader, "__doc__", None)
     # no remotes, no DOWNLOAD_INFO
     ds = mirdata.initialize("fake_dataset", data_home=DATA_HOME)
     empty = {"links": "", "download_info_note": "", "description": ""}
-    assert loader_texts(ds) == empty, "missing texts should be empty"
+    assert collect_availability_info(ds) == empty, "missing info should be empty"
 
 
 # ------------------------------------------------------------------ parse_answer
@@ -109,12 +109,12 @@ def test_download_info_label(download_info_note, label):
     assert found == label, f"{download_info_note!r} should be {label}"
 
 
-# ------------------------------------------------------------------ availability
+# -------------------------------------------------------------- get_availability
 
 
-def test_availability_without_links(model):
+def test_get_availability_without_links(model):
     fake = model("audio: yes\nannotations: yes")
-    found = availability("fake_dataset", {**TEXTS, "links": ""})
+    found = get_availability("fake_dataset", {**INFO, "links": ""})
     assert fake.questions == [], "without download links the LLM should not be asked"
     expected = {"audio": "on request", "annotations": "on request"}
     assert found == expected, "every part should get DOWNLOAD_INFO's label"
@@ -135,9 +135,9 @@ def test_availability_without_links(model):
         ("I cannot tell.", {"audio": "on request", "annotations": "on request"}),
     ],
 )
-def test_availability_with_links(model, reply, expected):
+def test_get_availability_with_links(model, reply, expected):
     fake = model(reply)
-    found = availability("fake_dataset", TEXTS)
+    found = get_availability("fake_dataset", INFO)
     assert len(fake.questions) == 1, "with download links the LLM should be asked once"
     assert "audio: audio.zip" in fake.questions[0], "the question should hold the links"
     assert found == expected, f"{reply!r} should give {expected}"

@@ -1,8 +1,8 @@
 """scripts/generate_cards.py, run end to end through main() like the workflow runs it.
 
 mirdata knows only fake_dataset here, its remotes are on the fake server, and
-llm.summary and availability.availability are stand-ins that record their calls
-(no model is loaded).
+llm.summary and availability.get_availability are stand-ins that record their
+calls (no model is loaded).
 """
 
 import os
@@ -40,14 +40,14 @@ def llm_calls(monkeypatch):
 
 @pytest.fixture(autouse=True)
 def availability_calls(monkeypatch):
-    """availability.availability replaced by a stand-in; the list holds the (name, texts) of each call."""
+    """availability.get_availability replaced by a stand-in; the list holds the (name, info) of each call."""
     calls = []
 
-    def stand_in(name, texts):
-        calls.append((name, texts))
+    def stand_in(name, info):
+        calls.append((name, info))
         return {"audio": "public", "annotations": "public"}
 
-    monkeypatch.setattr(availability, "availability", stand_in)
+    monkeypatch.setattr(availability, "get_availability", stand_in)
     return calls
 
 
@@ -290,18 +290,18 @@ def drop_availability(card):
 def test_generate_cards_availability(run, availability_calls):
     card = run()
     ds = mirdata.initialize("fake_dataset")
-    one_call = [("fake_dataset", availability.loader_texts(ds))]
-    assert availability_calls == one_call, "availability should be asked once, on the loader's texts"
+    one_call = [("fake_dataset", availability.collect_availability_info(ds))]
+    assert availability_calls == one_call, "availability should be asked once, on the loader's info"
     assert card["availability"] == ANSWER, "availability should be the answer"
     hashed = card_utils.inputs_hash(*one_call[0][1].values())
-    assert card["availability_hash"] == hashed, "the hash should be of the loader's texts"
+    assert card["availability_hash"] == hashed, "the hash should be of the loader's info"
 
 
 def test_generate_cards_availability_rerun(run, availability_calls):
     first = run()
     availability_calls.clear()
     second = run()
-    assert availability_calls == [], "unchanged loader texts should not ask again"
+    assert availability_calls == [], "unchanged loader info should not ask again"
     assert second["availability"] == first["availability"], "availability should be kept"
 
 
@@ -338,7 +338,7 @@ def test_generate_cards_availability_changed(
     card = run()
     assert len(availability_calls) == 1, f"changed {change} should ask again"
     hashed = card_utils.inputs_hash(*availability_calls[0][1].values())
-    assert card["availability_hash"] == hashed, "the hash should be of the new texts"
+    assert card["availability_hash"] == hashed, "the hash should be of the new info"
     assert hashed != first["availability_hash"], f"changed {change} should change the hash"
 
 

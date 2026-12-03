@@ -36,8 +36,8 @@ DOWNLOAD_INFO_KEYWORDS = (
 MAX_NEW_TOKENS = 120
 
 
-def loader_texts(ds):
-    """What the loader says about getting the data.
+def collect_availability_info(ds):
+    """Collect what the loader says about getting the data.
 
     Args:
         ds (mirdata.core.Dataset): the initialized dataset
@@ -98,7 +98,7 @@ def download_info_label(download_info_note):
     return "unknown"
 
 
-def availability(name, texts):
+def get_availability(name, info):
     """Whether the dataset's audio and annotations can be downloaded.
 
     With download links, the LLM says which parts they hold (public) and which
@@ -107,18 +107,18 @@ def availability(name, texts):
 
     Args:
         name (str): the dataset name
-        texts (dict): from loader_texts()
+        info (dict): from collect_availability_info()
 
     Returns:
         dict: {"audio": label, "annotations": label}, each one of LABELS
 
     """
-    from_download_info = download_info_label(texts["download_info_note"])
-    if not texts["links"]:
+    from_download_info = download_info_label(info["download_info_note"])
+    if not info["links"]:
         return {part: from_download_info for part in stats.PARTS}
     question = (
-        f"Dataset name: {name}\n\nDownload links:\n{texts['links']}\n\n"
-        f"Description:\n{texts['description'] or 'none'}"
+        f"Dataset name: {name}\n\nDownload links:\n{info['links']}\n\n"
+        f"Description:\n{info['description'] or 'none'}"
     )
     messages = [
         {"role": "system", "content": LINKS_PROMPT},

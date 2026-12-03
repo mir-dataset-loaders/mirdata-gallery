@@ -119,13 +119,13 @@ def update_availability(ds, old, options):
         tuple: (availability, availability hash, "new" or "kept" or "none")
 
     """
-    texts = availability.loader_texts(ds)
-    current = card_utils.inputs_hash(*texts.values())
+    info = availability.collect_availability_info(ds)
+    current = card_utils.inputs_hash(*info.values())
     old_value, stored_hash = old.get("availability"), old.get("availability_hash")
     if options["summary"] and (
         options["force_summary"] or current != stored_hash or not old_value
     ):
-        return availability.availability(ds.name, texts), current, "new"
+        return availability.get_availability(ds.name, info), current, "new"
     return old_value, stored_hash, "kept" if old_value else "none"
 
 
