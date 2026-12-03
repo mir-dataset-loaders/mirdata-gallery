@@ -12,6 +12,7 @@ tasks:
 availability:
   audio: public
   annotations: public
+size: 1926458073
 stats:
   computed:
     mode: local
@@ -180,7 +181,7 @@ stats:
       logs: []
     annotation_errors: {}
 summary_hash: d14ee70df7d4aeb92e6da69c96a62e1790bc8dc019896b888cab1d531875f5b6
-availability_hash: 0d8b0d0a8715ba70f725bcd4575d1479ebed9c86d2759e38cdca4a49295c9dd3
+availability_hash: 34b6c8d674e9ba8bf2737b824c225dd61fde12ed001d2c2a09b9ac0addd477d8
 bibtex: |-
   @ARTICLE{1678001,
       author={Gouyon, F. and Klapuri, A. and Dixon, S. and Alonso, M. and Tzanetakis, G. and Uhle, C. and Cano, P.},

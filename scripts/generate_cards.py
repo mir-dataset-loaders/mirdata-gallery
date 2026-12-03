@@ -7,10 +7,10 @@ copies of the datasets).
 Every run rebuilds the cheap fields (license, annotations, tasks, bibtex). The
 LLM fields and the stats are recomputed only when needed: the summary when the
 loader docstring or the card's tasks changed, the availability when the
-loader's download links, note or docstring changed, the stats when the dataset
-index changed (recorded in the card: summary_hash, availability_hash and
-stats.computed.index). Datasets whose stats need a local run are listed at the
-end.
+loader's download links, DOWNLOAD_INFO or docstring changed, the stats when the
+dataset index changed (recorded in the card: summary_hash, availability_hash
+and stats.computed.index). The size is kept from the old card. Datasets whose
+stats need a local run are listed at the end.
 
 Usage:
     python scripts/generate_cards.py                     # every dataset -> cards/
@@ -90,7 +90,7 @@ def update_summary(ds, old, tasks, options):
     summarize = options["summary"]
     old_summary, stored_hash = old.get("summary"), old.get("summary_hash")
     docstring = llm.loader_docstring(ds.name)
-    current = card_utils.summary_hash(docstring, tasks) if docstring else None
+    current = card_utils.inputs_hash(docstring, ", ".join(tasks)) if docstring else None
     if (
         summarize
         and docstring
@@ -105,9 +105,10 @@ def update_summary(ds, old, tasks, options):
 def update_availability(ds, old, options):
     """The availability field and its hash for one card.
 
-    It is redone only when the LLM is on and the loader's download links, note
-    or docstring are new or changed (or with force_summary, or when the card
-    has none yet); otherwise the old ones are kept, hand edits included.
+    It is redone only when the LLM is on and the loader's download links,
+    DOWNLOAD_INFO or docstring are new or changed (or with force_summary, or
+    when the card has none yet); otherwise the old ones are kept, hand edits
+    included.
 
     Args:
         ds (mirdata.core.Dataset): the initialized dataset
@@ -119,7 +120,7 @@ def update_availability(ds, old, options):
 
     """
     texts = availability.loader_texts(ds)
-    current = availability.availability_hash(texts)
+    current = card_utils.inputs_hash(*texts.values())
     old_value, stored_hash = old.get("availability"), old.get("availability_hash")
     if options["summary"] and (
         options["force_summary"] or current != stored_hash or not old_value
@@ -140,7 +141,8 @@ def generate(names, output_dir, options):
             runs and each card keeps what it has (or gets null).
             stats, force_stats, local, datasets_dir, fetch_root: see
             update_stats(); stats False keeps every card's stats as they are.
-            Remote runs use the limits in stats/remote.py.
+            Remote runs use the limits in stats/remote.py. The size is always
+            kept from the old card (null for a new card).
 
     Returns:
         tuple: (written, skipped): the names written, and {name: reason} for
@@ -169,6 +171,8 @@ def generate(names, output_dir, options):
             card["availability"], card["availability_hash"], availability_status = (
                 update_availability(ds, old, options)
             )
+            # FIXME: Need to drop once mirdata's indexes have dataset_size_bytes; read size from the index then
+            card["size"] = old.get("size")
         except ModuleNotFoundError as e:
             missing = str(e).replace("No module named ", "").strip("'")
             skipped[name] = f"missing library: {missing}"

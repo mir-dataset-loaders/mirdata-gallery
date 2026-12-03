@@ -2,6 +2,7 @@
 
 import hashlib
 import os
+import re
 
 import mirdata
 import pytest
@@ -10,9 +11,9 @@ from mirdata import download_utils
 from card_utils import (
     card_path,
     index_checksum,
+    inputs_hash,
     read_card,
     select_datasets,
-    summary_hash,
     write_card,
 )
 from fake_dataset_loader import RESOURCES
@@ -70,15 +71,16 @@ def test_read_card(tmp_path):
     assert path == expected, "a card should be <cards>/<name>.yaml"
 
 
-def test_summary_hash():
+def test_inputs_hash():
     text, changed = "A fake dataset for the tests.", "A fake dataset for the test."
-    tasks = ["Beat Tracking", "Chord Recognition"]
-    same = summary_hash(text, tasks) == summary_hash(text, list(tasks))
-    assert same, "the same docstring and tasks should give the same hash"
-    different = summary_hash(changed, tasks) != summary_hash(text, tasks)
-    assert different, "a one-character change in the docstring should change the hash"
-    other = summary_hash(text, tasks[:1]) != summary_hash(text, tasks)
-    assert other, "other tasks should change the hash"
+    tasks = "Beat Tracking, Chord Recognition"
+    hashed = inputs_hash(text, tasks)
+    assert re.fullmatch(r"[0-9a-f]{64}", hashed), "the hash should be a SHA-256"
+    assert inputs_hash(text, tasks) == hashed, "the same texts should give the same hash"
+    different = inputs_hash(changed, tasks) != hashed
+    assert different, "a one-character change in a text should change the hash"
+    assert inputs_hash(tasks, text) != hashed, "another order should change the hash"
+    assert inputs_hash(text) != hashed, "a missing text should change the hash"
 
 
 def test_index_checksum(fake_mirdata, monkeypatch):

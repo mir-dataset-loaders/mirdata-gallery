@@ -18,6 +18,7 @@ FIELDS = [
     "annotations",
     "tasks",
     "availability",
+    "size",
     "stats",
     "summary_hash",
     "availability_hash",
@@ -62,6 +63,7 @@ def test_build_card(ds):
         card["availability_hash"],
     ]
     assert left == [None] * 4, "the LLM fields are generate_cards' to fill"
+    assert card["size"] is None, "size is generate_cards' to fill"
     assert card["stats"] is STATS, "stats should be passed through"
     no_stats = build_card(ds)
     assert no_stats["stats"] is None, "stats should be None when not given"

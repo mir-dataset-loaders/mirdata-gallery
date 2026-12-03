@@ -33,6 +33,8 @@ def build_card(ds, stats=None):
     kept from the old card, or None); annotations and tasks come from it.
     summary, summary_hash, availability and availability_hash are left None:
     they come from the LLM, so generate_cards fills them in afterwards.
+    size (the dataset's size in bytes) is left None too: generate_cards keeps
+    the old card's size.
     """
     return {
         "name": ds.name,
@@ -40,6 +42,7 @@ def build_card(ds, stats=None):
         "annotations": annotations(stats),
         "tasks": tasks(ds, stats),
         "availability": None,
+        "size": None,
         "stats": stats,
         "summary_hash": None,
         "availability_hash": None,

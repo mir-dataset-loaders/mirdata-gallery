@@ -3,10 +3,8 @@
 The local LLM from llm.py answers one narrow question: do the download links
 (REMOTES) hold the audio, and the annotations? Every REMOTES link is public, so
 a part they hold is public. The parts they don't hold are labelled from words
-in the download note (DOWNLOAD_INFO). Each part gets one of LABELS.
+in the loader's DOWNLOAD_INFO. Each part gets one of LABELS.
 """
-
-import hashlib
 
 import card_builder
 import llm
@@ -26,9 +24,9 @@ LINKS_PROMPT = (
     "annotations: <yes|no|none>"
 )
 
-# Words in the download note, checked in this order. "request" comes first:
+# Words in the DOWNLOAD_INFO, checked in this order. "request" comes first:
 # "not available for free download, but upon request" is on request.
-NOTE_KEYWORDS = (
+DOWNLOAD_INFO_KEYWORDS = (
     ("request", "on request"),
     ("not available", "not available"),
     ("purchase", "not available"),
@@ -45,8 +43,9 @@ def loader_texts(ds):
         ds (mirdata.core.Dataset): the initialized dataset
 
     Returns:
-        dict: "links" (one "key: filename" line per REMOTES link), "note"
-            (DOWNLOAD_INFO) and "description" (the docstring); "" when missing
+        dict: "links" (one "key: filename" line per REMOTES link),
+            "download_info_note" (DOWNLOAD_INFO) and "description" (the
+            docstring); "" when missing
 
     """
     remotes = ds.remotes or {}
@@ -54,23 +53,9 @@ def loader_texts(ds):
         "links": "\n".join(
             f"{key}: {remote.filename}" for key, remote in remotes.items()
         ),
-        "note": card_builder.clean_text(ds._download_info) or "",
+        "download_info_note": card_builder.clean_text(ds._download_info) or "",
         "description": llm.loader_docstring(ds.name) or "",
     }
-
-
-def availability_hash(texts):
-    """Hex SHA-256 of what availability() reads.
-
-    Args:
-        texts (dict): from loader_texts()
-
-    Returns:
-        str: the hash
-
-    """
-    text = "\n\n".join(texts[key] for key in ("links", "note", "description"))
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
 def parse_answer(answer, allowed):
@@ -95,19 +80,19 @@ def parse_answer(answer, allowed):
     return {part: found.get(part, "unknown") for part in stats.PARTS}
 
 
-def note_label(note):
-    """The label the download note gives the parts the download links don't hold.
+def download_info_label(download_info_note):
+    """The label DOWNLOAD_INFO gives the parts the download links don't hold.
 
     Args:
-        note (str): the loader's DOWNLOAD_INFO ("" when it has none)
+        download_info_note (str): the loader's DOWNLOAD_INFO ("" when it has none)
 
     Returns:
-        str: the label of the first NOTE_KEYWORDS word found in the note, or
-            "unknown"
+        str: the label of the first DOWNLOAD_INFO_KEYWORDS word found in it,
+            or "unknown"
 
     """
-    text = note.lower()
-    for word, label in NOTE_KEYWORDS:
+    text = download_info_note.lower()
+    for word, label in DOWNLOAD_INFO_KEYWORDS:
         if word in text:
             return label
     return "unknown"
@@ -118,7 +103,7 @@ def availability(name, texts):
 
     With download links, the LLM says which parts they hold (public) and which
     parts the dataset does not have (not available). Every other part, and
-    every part of a dataset with no links, gets the note's label (note_label).
+    every part of a dataset with no links, gets DOWNLOAD_INFO's label.
 
     Args:
         name (str): the dataset name
@@ -128,9 +113,9 @@ def availability(name, texts):
         dict: {"audio": label, "annotations": label}, each one of LABELS
 
     """
-    from_note = note_label(texts["note"])
+    from_download_info = download_info_label(texts["download_info_note"])
     if not texts["links"]:
-        return {part: from_note for part in stats.PARTS}
+        return {part: from_download_info for part in stats.PARTS}
     question = (
         f"Dataset name: {name}\n\nDownload links:\n{texts['links']}\n\n"
         f"Description:\n{texts['description'] or 'none'}"
@@ -144,4 +129,6 @@ def availability(name, texts):
     )
     held = parse_answer(out["choices"][0]["message"]["content"], ("yes", "no", "none"))
     from_links = {"yes": "public", "none": "not available"}
-    return {part: from_links.get(held[part], from_note) for part in stats.PARTS}
+    return {
+        part: from_links.get(held[part], from_download_info) for part in stats.PARTS
+    }

@@ -110,10 +110,10 @@
     }
 
     // The pieces of each bar of a combined plot, bottom to top: its datasets'
-    // counts (parts, combine.js), the ones with a colour in colour order, then the
-    // others together, grey. countsOf(data) gives one part's count per bar.
-    // With a dataset in focus (its name), just its count, then the rest of the
-    // bar's total (totals), pale grey: all of it when the dataset is not in the plot.
+    // counts (parts, combine.js), in colour order. countsOf(data) gives one
+    // part's count per bar. With a dataset in focus (its name), just its count,
+    // then the rest of the bar's total (totals), pale grey: all of it when the
+    // dataset is not in the plot.
     function stacks(parts, countsOf, totals, focus = null) {
         const counts = parts.map((part) => countsOf(part.data));
         if (focus != null) {
@@ -123,17 +123,8 @@
                 return [{ slot: i < 0 ? null : parts[i].slot, name: focus, count: own }, { rest: true, count: total - own }];
             });
         }
-        const coloured = parts.map((_, i) => i).filter((i) => parts[i].slot != null);
-        coloured.sort((a, b) => parts[a].slot - parts[b].slot);
-        const grey = parts.map((_, i) => i).filter((i) => parts[i].slot == null);
-        return counts[0].map((_, bar) => {
-            const pieces = coloured.map((i) => ({ slot: parts[i].slot, name: parts[i].name, count: counts[i][bar] }));
-            if (grey.length) {
-                const name = grey.length === 1 ? parts[grey[0]].name : "others";
-                pieces.push({ slot: null, name, count: grey.reduce((sum, i) => sum + counts[i][bar], 0) });
-            }
-            return pieces;
-        });
+        const order = parts.map((_, i) => i).sort((a, b) => parts[a].slot - parts[b].slot);
+        return counts[0].map((_, bar) => order.map((i) => ({ slot: parts[i].slot, name: parts[i].name, count: counts[i][bar] })));
     }
 
     // A bar's hover text: what it is (its range or label) and its count,
@@ -156,8 +147,8 @@
     // than MIN_SLOTS bars, a bar keeps the width it has in a chart of MIN_SLOTS
     // bars, so a few bars are spread out instead of filling the chart. The
     // tallest bar reaches the top. With pieces (stacks), a bar is drawn as its
-    // pieces, each in its dataset's colour (combine.css, combine-c0 to c4, grey
-    // combine-other), the rest of a bar with a dataset in focus pale grey
+    // pieces, each in its dataset's colour (combine-c<slot>: combine.css for the
+    // purple, combine-panel.js the others), the rest of a bar with a dataset in focus pale grey
     // (combine-rest). Bars in a slot narrower than THIN touch (a grid's many
     // bins), so many thin ones read as one shape.
     // Returns the SVG pieces (without the closing tag), the slot width and the y of the axis.
@@ -206,9 +197,9 @@
     }
 
     // The class of a piece of a bar or a circle's cell (stacks): its dataset's
-    // colour, grey for the others, pale grey for the rest of a dataset in focus
+    // colour, pale grey for the rest of a dataset in focus
     function pieceClass(piece) {
-        const colour = piece.rest ? "rest" : piece.slot == null ? "other" : `c${piece.slot}`;
+        const colour = piece.rest ? "rest" : `c${piece.slot}`;
         return `plot-piece combine-${colour}`;
     }
 
@@ -576,7 +567,7 @@
         const own = parts || [{ slot: 0, data }]; // one dataset: its colour, as a combination's first
         const order = focus == null ? own : [...own.filter((p) => p.name !== focus), ...own.filter((p) => p.name === focus)];
         for (const part of order) {
-            const colour = focus != null && part.name !== focus ? "rest" : part.slot == null ? "other" : `c${part.slot}`;
+            const colour = focus != null && part.name !== focus ? "rest" : `c${part.slot}`;
             const who = own.length > 1 ? ` · ${part.name}` : "";
             const piles = new Map();
             for (const [tempo, change] of part.data.points) {
@@ -818,7 +809,7 @@
     function sourcesHtml(p, title) {
         if (!p.sources) return title;
         const rows = p.sources.map(({ name, slot, props, pick }) => {
-            const dot = `<span class="combine-dot combine-${slot == null ? "other" : `c${slot}`}"></span>`;
+            const dot = `<span class="combine-dot combine-c${slot}"></span>`;
             const what =
                 props.length === 1
                     ? `<span class="plot-source-tag">${escapeHtml(props[0])}</span>`

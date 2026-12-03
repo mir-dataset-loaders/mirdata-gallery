@@ -11,6 +11,7 @@ tasks:
 availability:
   audio: on request
   annotations: public
+size: 11820980756
 stats:
   computed:
     mode: local
@@ -76,7 +77,7 @@ stats:
       logs: []
     annotation_errors: {}
 summary_hash: 6ab91cae680ec7f97bb660c24a97b09f30f313ffb424d37d48776427cf3e28c8
-availability_hash: 0aa5faf8118e556b5477921d625911e2aabc5479b79b6f4b2724f095c24af3bb
+availability_hash: 0cb7ac28fde13e72e80dc0ec206c77209c742ef309f6a3146e433a542452499d
 bibtex: |-
   @dataset{nadine_kroher_2018_1322542,
     author       = {Nadine Kroher and

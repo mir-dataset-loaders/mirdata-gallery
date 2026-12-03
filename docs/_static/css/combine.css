@@ -117,19 +117,12 @@
     font-weight: 700;
 }
 
-/* The focused dataset's chip, filled in its colour (its combine-c0 to c4 or
-   combine-other class): white text on the dark colours, near black on the
-   light ones (teal, amber, coral), each at least 4.4:1 */
+/* The focused dataset's chip, filled in its colour (its combine-c<slot>
+   class); its text white or near black, whichever reads better
+   (combine-panel.js, paint) */
 .combine-chip.focused {
     border-color: transparent;
-    color: #ffffff;
     font-weight: 600;
-}
-
-.combine-chip.focused.combine-c1,
-.combine-chip.focused.combine-c2,
-.combine-chip.focused.combine-c4 {
-    color: #0f172a;
 }
 
 .combine-chip.focused .combine-dot {
@@ -145,16 +138,11 @@
 }
 
 /* Combine mode: a dataset's colour, for its pieces of the stacked bars and its
-   chip's dot (charts.js, combine.js). Given in this order as datasets join:
-   the first the single panel's purple, then four muted ones, then grey for
-   the rest. The order keeps neighbours in a stack apart for colour-blind
-   readers too. */
+   chip's dot (charts.js, combine.js). The first, here, is the single panel's
+   purple; each of the rest is picked as far from those before it as colour
+   goes (combine.js, colourOf), and combine-panel.js adds their rules as
+   datasets join. */
 .combine-c0 { fill: #a054d8; background-color: #a054d8; }
-.combine-c1 { fill: #34b59e; background-color: #34b59e; }
-.combine-c2 { fill: #d4a552; background-color: #d4a552; }
-.combine-c3 { fill: #2666a2; background-color: #2666a2; }
-.combine-c4 { fill: #c87062; background-color: #c87062; }
-.combine-other { fill: #57534e; background-color: #57534e; }
 /* With a dataset in focus, the rest of each bar (the other datasets) */
 .combine-rest { fill: #cbd5e1; }
 

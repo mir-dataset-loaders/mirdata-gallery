@@ -61,6 +61,15 @@ window.mirdataList = function (shared) {
         "SectionData", "LyricData", "EventData", "EventDataExtended"];
     const typeRank = (t) => (TYPE_ORDER.includes(t) ? TYPE_ORDER.indexOf(t) : TYPE_ORDER.length);
 
+    // "123,537 h" from 1,000 hours up, "6.7 h" from one hour up, else "23.6 min"
+    // (gallery.py's duration, with "h" for "hours" to fit); "—" when unknown
+    function durationText(seconds) {
+        if (!seconds) return "—";
+        const hours = seconds / 3600;
+        if (Number(hours.toFixed(1)) >= 1000) return `${Math.round(hours).toLocaleString("en-US")} h`;
+        return hours >= 1 ? `${hours.toFixed(1)} h` : `${(seconds / 60).toFixed(1)} min`;
+    }
+
     cardData.forEach((item) => {
         const btn = document.createElement("button");
         btn.className = "dataset-item-btn list-row";
@@ -77,11 +86,9 @@ window.mirdataList = function (shared) {
             types.appendChild(dot);
         });
         if (sorted.length) types.dataset.tip = sorted.join(", "); // shown at once on hover (panel.js)
-        const seconds = item.facts.seconds; // null when unknown (gallery.py, combine_facts)
         const duration = document.createElement("span");
         duration.className = "list-cell list-duration";
-        // "6.7 h" from one hour up, else "23.6 min" (shorter than the panel's "hours", to fit)
-        duration.textContent = !seconds ? "—" : seconds >= 3600 ? `${(seconds / 3600).toFixed(1)} h` : `${(seconds / 60).toFixed(1)} min`;
+        duration.textContent = durationText(item.facts.seconds); // null when unknown (gallery.py, combine_facts)
         const license = document.createElement("span");
         license.className = "list-cell list-license";
         license.textContent = license.title = item.licenses.join(", ");

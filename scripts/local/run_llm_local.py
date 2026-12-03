@@ -123,7 +123,7 @@ def main():
             continue
 
         card["summary"] = new
-        card["summary_hash"] = card_utils.summary_hash(docstring, tasks)
+        card["summary_hash"] = card_utils.inputs_hash(docstring, ", ".join(tasks))
         card_utils.write_card(path, card)
 
     if args.update:
