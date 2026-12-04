@@ -1,9 +1,7 @@
-<h1 align="center"><img src="docs/img/mirdata.png" width="48" align="absbottom"> Mirdata Gallery</h1>
+# <img src="docs/img/mirdata.png" width="48" align="absbottom"> Mirdata Gallery
 
-<p align="center">
-  <a href="https://github.com/mir-dataset-loaders/mirdata-gallery/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/mir-dataset-loaders/mirdata-gallery/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="https://github.com/mir-dataset-loaders/mirdata-gallery/actions/workflows/pages.yml"><img alt="Docs" src="https://github.com/mir-dataset-loaders/mirdata-gallery/actions/workflows/pages.yml/badge.svg"></a>
-</p>
+[![CI](https://github.com/mir-dataset-loaders/mirdata-gallery/actions/workflows/ci.yml/badge.svg)](https://github.com/mir-dataset-loaders/mirdata-gallery/actions/workflows/ci.yml)
+[![Docs](https://github.com/mir-dataset-loaders/mirdata-gallery/actions/workflows/pages.yml/badge.svg)](https://github.com/mir-dataset-loaders/mirdata-gallery/actions/workflows/pages.yml)
 
 **Mirdata Gallery** is an interactive web page for exploring the datasets in
 [mirdata](https://github.com/mir-dataset-loaders/mirdata) before you download them.
@@ -11,7 +9,7 @@ You can search and filter datasets by annotation type, task or license, see each
 one's size, duration and license at a glance, and explore charts of its annotations,
 on their own or compared with other datasets.
 
-<p align="center"><b>→ <a href="https://mir-dataset-loaders.github.io/mirdata-gallery/">Open the Gallery</a></b></p>
+**→ [Open the Gallery](https://mir-dataset-loaders.github.io/mirdata-gallery/)**
 
 ## How it works
 
