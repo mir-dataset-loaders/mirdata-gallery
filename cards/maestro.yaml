@@ -6,6 +6,10 @@ annotations:
 - NoteData
 tasks:
 - Music Transcription
+availability:
+  audio: public
+  annotations: public
+size: 130827000937
 stats:
   computed:
     mode: local
@@ -133,6 +137,7 @@ stats:
       logs: []
     annotation_errors: {}
 summary_hash: 63b0de6d07ed1d6bf0604a82393cb0792f398980ea30af5802b0940300621371
+availability_hash: 4ba68db8f1ad10c6aa48a6a91c5b68e25be282ade06358a6e5bc07362c23f883
 bibtex: |-
   @inproceedings{
     hawthorne2018enabling,

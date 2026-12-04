@@ -5,6 +5,10 @@ annotations:
 - F0Data
 tasks:
 - Melody Extraction
+availability:
+  audio: public
+  annotations: public
+size: 5335743570
 stats:
   computed:
     mode: local
@@ -68,6 +72,7 @@ stats:
       logs: []
     annotation_errors: {}
 summary_hash: 9ff25610bc71432f8f70aa227f2d851c46ba55b751eb4b44e0fefb00cbf668b3
+availability_hash: 18581aa2ef5802db9721b179b4b08b9cdf7e2f8b9117fe36828ee8ae75056210
 bibtex: |-
   @inproceedings{salamon2017analysis,
     title={An analysis/synthesis framework for automatic f0 annotation of multitrack datasets},

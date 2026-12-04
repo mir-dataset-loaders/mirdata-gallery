@@ -9,6 +9,10 @@ annotations:
 tasks:
 - Melody Extraction
 - Music Structure Analysis
+availability:
+  audio: public
+  annotations: public
+size: 864954709
 stats:
   computed:
     mode: local
@@ -120,6 +124,7 @@ stats:
       logs: []
     annotation_errors: {}
 summary_hash: 7b14892e88ee59ed019d90ba1ea68838b0385796a7dac075390c33e94664d42d
+availability_hash: c14e1545a9c7082336dca223a8c712a8276da9e8520f1a92cb240f9390e94c45
 bibtex: |-
   @inproceedings{gulati2015improving,
     author    = {Sankalp Gulati and Joan Serr{\`a} and Xavier Serra},

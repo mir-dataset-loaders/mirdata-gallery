@@ -6,6 +6,10 @@ annotations:
 - NoteData
 tasks:
 - Music Transcription
+availability:
+  audio: public
+  annotations: public
+size: 6485152324
 stats:
   computed:
     mode: local
@@ -50,6 +54,7 @@ stats:
       logs: []
     annotation_errors: {}
 summary_hash: 248153a7b828d65dcfa0225b6b4a866a3c21bcf334f9d7e16522b181a5dabc23
+availability_hash: 4ab0732d318d0a24efb3c2ca61f6676c535ed2c803ac9663610a533ab4b94e92
 bibtex: |-
   @techreport{pedroza2022egfxset,
         title={EGFxSet: Electric guitar tones processed through real effects of distortion, modulation, delay and reverb},

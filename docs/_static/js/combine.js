@@ -1,8 +1,7 @@
 // Combine mode: the panel of several datasets together. combine-panel.js builds the
 // panel; these functions work out its text from each card's facts (gallery.py,
-// combine_facts: tracks, seconds, sample_rates, tasks, notes) and its plots
-// pooled from each card's (gallery.py, plot_grid; charts.js draws them). Every
-// function returns plain values, so tests/combine.test.js runs in Node.
+// combine_facts: tracks, seconds, sample_rates, size, tasks, notes) and its plots
+// pooled from each card's (gallery.py, plot_grid; charts.js draws them).
 (function () {
     const GROUPED = new Intl.NumberFormat("en-US"); // 1,000
 
@@ -11,9 +10,23 @@
         return known < total ? ` (${known} of ${total} datasets)` : "";
     }
 
-    // '6.7 hours' from one hour up, else '23.6 min' (as gallery.py's duration)
+    // '123,537 hours' from 1,000 hours up, '6.7 hours' from one hour up, else
+    // '23.6 min' (as gallery.py's duration)
     function duration(seconds) {
-        return seconds >= 3600 ? `${(seconds / 3600).toFixed(1)} hours` : `${(seconds / 60).toFixed(1)} min`;
+        const hours = seconds / 3600;
+        if (Number(hours.toFixed(1)) >= 1000) return `${GROUPED.format(Math.round(hours))} hours`;
+        return hours >= 1 ? `${hours.toFixed(1)} hours` : `${(seconds / 60).toFixed(1)} min`;
+    }
+
+    // '3.3 GB' in decimal units (as gallery.py's size_text)
+    const SIZE_UNITS = ["B", "kB", "MB", "GB", "TB"];
+    function sizeText(size) {
+        let unit = 0;
+        while (Number(size.toFixed(1)) >= 1000 && unit < SIZE_UNITS.length - 1) {
+            size /= 1000;
+            unit++;
+        }
+        return `${size.toFixed(1)} ${SIZE_UNITS[unit]}`;
     }
 
     // The At a glance rows of a combination, as [label, value] pairs. A value
@@ -26,6 +39,7 @@
         const tracks = known("tracks");
         const rates = known("sample_rates");
         const seconds = known("seconds");
+        const sizes = known("size");
         const withTasks = facts.filter((f) => f.tasks.length);
         const tasks = [...new Set(withTasks.flatMap((f) => f.tasks))];
         // most common first, as on a card
@@ -34,6 +48,7 @@
             ["Tracks", tracks.length ? GROUPED.format(sum(tracks)) + coverage(tracks.length, n) : null],
             ["Sample rate", rates.length ? labels.join(", ") + coverage(rates.length, n) : null],
             ["Total duration", seconds.length ? duration(sum(seconds)) + coverage(seconds.length, n) : null],
+            ["Size", sizes.length ? sizeText(sum(sizes)) + coverage(sizes.length, n) : null],
             ["Tasks", tasks.length ? tasks.join(", ") + coverage(withTasks.length, n) : null],
         ];
     }
@@ -177,14 +192,124 @@
         return [...total];
     }
 
-    const COLOURS = 5; // datasets with a colour of their own; the others share grey
-
-    // The colour a dataset gets when it joins a combination: the first of 0 to
-    // COLOURS - 1 that no dataset in it has (taken), 0 being the single panel's
-    // purple; null, grey, when all are taken. It keeps that colour until it leaves.
+    // The colour a dataset gets when it joins a combination: the first slot
+    // (0, 1, 2, …; colourOf) that no dataset in it has (taken), 0 being the
+    // single panel's purple. It keeps that colour until it leaves.
     function nextColour(taken) {
-        for (let slot = 0; slot < COLOURS; slot++) if (!taken.includes(slot)) return slot;
-        return null;
+        let slot = 0;
+        while (taken.includes(slot)) slot++;
+        return slot;
+    }
+
+    const PURPLE = "#a054d8"; // the single panel's colour, slot 0's
+    // the colours the other slots are picked from, in OKLCH: [from, to, step]
+    // lightness and chroma (none so pale it vanishes, so dark it reads black,
+    // or so strong it glares), every HUE_STEP degrees of hue
+    const LIGHTNESS = [0.45, 0.77, 0.03], CHROMA = [0.12, 0.24, 0.02], HUE_STEP = 3;
+    // how far apart two colours must be to tell them apart (OKLab distance ×100):
+    // with normal vision, and with red-green colour blindness
+    const NORMAL_APART = 15, COLOUR_BLIND_APART = 8;
+    // red-green colour blindness (protan, deutan) on linear RGB, Machado et al. 2009
+    const COLOUR_BLIND = [
+        [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]],
+        [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.01182, 0.04294, 0.968881]],
+    ];
+    const WHITE = "#ffffff", INK = "#0f172a";
+
+    // from to to (both in) by step, without the drift of adding the step up
+    const range = ([from, to, step]) => Array.from({ length: Math.floor((to - from) / step + 1e-9) + 1 }, (_, i) => from + i * step);
+
+    // linear RGB of an OKLCH colour, channels outside 0 to 1 when sRGB has no such colour
+    function linearOf(lightness, chroma, hue) {
+        const a = chroma * Math.cos((hue * Math.PI) / 180), b = chroma * Math.sin((hue * Math.PI) / 180);
+        const l = (lightness + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+        const m = (lightness - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+        const s = (lightness - 0.0894841775 * a - 1.291485548 * b) ** 3;
+        return [
+            4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+            -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+            -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
+        ];
+    }
+
+    // "#rrggbb" of linear RGB, and back
+    const hexOf = (linear) =>
+        "#" + linear.map((c) => Math.round((c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055) * 255).toString(16).padStart(2, "0")).join("");
+    const linearOfHex = (hex) =>
+        [1, 3, 5].map((i) => {
+            const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+            return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+        });
+
+    // OKLab of linear RGB
+    function oklab([r, g, b]) {
+        const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+        const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+        const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+        return [
+            0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
+            1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
+            0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s,
+        ];
+    }
+
+    // A "#rrggbb" colour as seen with normal vision, then with each red-green
+    // colour blindness: [{hex, views: OKLab of each}]
+    function seen(hex) {
+        const linear = linearOfHex(hex);
+        const blind = COLOUR_BLIND.map((m) => m.map((row) => Math.min(1, Math.max(0, row[0] * linear[0] + row[1] * linear[1] + row[2] * linear[2]))));
+        return { hex, views: [linear, ...blind].map(oklab) };
+    }
+
+    // How far apart two colours (seen) are, in the view that tells them apart
+    // least; 1 or more: far enough (NORMAL_APART, COLOUR_BLIND_APART)
+    function apart(a, b) {
+        return Math.min(
+            ...a.views.map((view, i) => (100 * Math.hypot(...view.map((x, k) => x - b.views[i][k]))) / (i ? COLOUR_BLIND_APART : NORMAL_APART))
+        );
+    }
+
+    // The slots' colours so far (colourOf adds more as needed): purple, then
+    // each the candidate (LIGHTNESS, CHROMA, HUE_STEP) farthest (apart) from
+    // all before it. nearest: each candidate's distance to the closest one taken.
+    const palette = [PURPLE];
+    let candidates = null, nearest = null;
+    function pickNext() {
+        if (!candidates) {
+            candidates = [];
+            for (const lightness of range(LIGHTNESS))
+                for (const chroma of range(CHROMA))
+                    for (let hue = 0; hue < 360; hue += HUE_STEP) {
+                        const linear = linearOf(lightness, chroma, hue);
+                        if (linear.every((c) => c >= 0 && c <= 1)) candidates.push(seen(hexOf(linear)));
+                    }
+            const first = seen(PURPLE);
+            nearest = candidates.map((c) => apart(c, first));
+        }
+        let best = 0;
+        nearest.forEach((d, i) => d > nearest[best] && (best = i));
+        palette.push(candidates[best].hex);
+        const taken = candidates[best];
+        candidates.forEach((c, i) => (nearest[i] = Math.min(nearest[i], apart(c, taken))));
+    }
+
+    // WCAG relative luminance of a "#rrggbb" colour
+    function luminance(hex) {
+        const [r, g, b] = linearOfHex(hex);
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    }
+
+    // A slot's colour (nextColour): slot 0 the single panel's purple, every
+    // other the colour farthest from all the slots before it, with normal
+    // vision and red-green colour blindness alike, picked over hue, lightness
+    // and chroma (pickNext). Any number of slots get one; the more there are,
+    // the closer they come (8 still well apart, 12 about as far as colour goes).
+    // Returns {fill: "#rrggbb", ink: the text on it, white or near black, whichever reads better}.
+    function colourOf(slot) {
+        while (palette.length <= slot) pickNext();
+        const fill = palette[slot];
+        const y = luminance(fill), contrast = (ink) => (Math.max(y, luminance(ink)) + 0.05) / (Math.min(y, luminance(ink)) + 0.05);
+        return { fill, ink: contrast(WHITE) >= contrast(INK) ? WHITE : INK };
     }
 
     // What plots must share, past their type and field, to be pooled: counts
@@ -281,7 +406,7 @@
         });
     }
 
-    const combine = { glanceRows, namedNotes, poolHistograms, poolGrids, poolCounts, nextColour, combinedPlots };
+    const combine = { glanceRows, namedNotes, poolHistograms, poolGrids, poolCounts, nextColour, colourOf, combinedPlots };
     if (typeof module !== "undefined" && module.exports) {
         module.exports = combine; // Node, for the tests
     } else {

@@ -6,6 +6,10 @@ annotations:
 - F0Data
 tasks:
 - Melody Extraction
+availability:
+  audio: not available
+  annotations: public
+size: 453599134
 stats:
   computed:
     mode: local
@@ -67,6 +71,7 @@ stats:
       logs: []
     annotation_errors: {}
 summary_hash: 74e031515f1225859b522a98d661a56df54e17637126cbc09511568c8737f19c
+availability_hash: 8a8edba5ecb6ae873efa55bf8e68cd4c3663df7edc11d62c28668bfcf95bcf52
 bibtex: |-
   @software{sertan_senturk_2016_58413,
     author       = {Sertan Şentürk and

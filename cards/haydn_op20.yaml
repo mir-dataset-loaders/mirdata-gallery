@@ -7,6 +7,10 @@ annotations:
 tasks:
 - Chord Recognition
 - Key Estimation
+availability:
+  audio: not available
+  annotations: public
+size: 501594
 stats:
   computed:
     mode: local
@@ -167,6 +171,7 @@ stats:
         - error: 'TypeError: Expected str or int: got <class ''NoneType''>'
           n_tracks: 9
 summary_hash: a3351be6405f629e698bba2c0710f56667133f9338ea64931ac6b8309f3fd2e9
+availability_hash: b6850a3990e90068802f2d3645d0a8bc10feb6d60ef2e12495f839d8ff25ff04
 bibtex: |-
   @dataset{nestor_napoles_lopez_2017_1095630,
     author={N'apoles L'opez, N'estor},

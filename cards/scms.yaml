@@ -7,6 +7,10 @@ annotations:
 - F0Data
 tasks:
 - Melody Extraction
+availability:
+  audio: public
+  annotations: public
+size: 27109787204
 stats:
   computed:
     mode: local
@@ -60,6 +64,7 @@ stats:
       logs: []
     annotation_errors: {}
 summary_hash: cc9f3b6e12d6d5d3782b0fc76668a394a6dd2a8c2897d4a2c743f28df647fb0c
+availability_hash: 71233547c57c686e86f98b5f4c0fc7a290f864ddfee86c30d78f9c7fa05a35e7
 bibtex: |-
   @article{Plaja-Roglans-2023,
     author = {Plaja-Roglans, Gen{'\i}s and Nuttall, Thomas and Pearson, Lara and Serra, Xavier and Miron, Marius},

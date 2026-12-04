@@ -5,6 +5,10 @@ annotations:
 - TempoData
 tasks:
 - Tempo Estimation
+availability:
+  audio: not available
+  annotations: public
+size: 959497075
 stats:
   computed:
     mode: local
@@ -71,6 +75,7 @@ stats:
         - error: 'ValueError: Object should not be empty, use None instead'
           n_tracks: 3
 summary_hash: 4b57b4d101cea59413414ea4ad93f47fcaf2cb7b513cb8cbc5a7403af47fcd0e
+availability_hash: 43acf90d5c78ec298f024ed65aee8284b43000d6aef595791b97436dbc6f0988
 bibtex: |-
   @inproceedings{knees2015two,
     title={Two data sets for tempo estimation and key detection in electronic dance music annotated from user corrections},

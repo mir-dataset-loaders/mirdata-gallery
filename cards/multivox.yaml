@@ -6,6 +6,10 @@ annotations:
 - KeyData
 tasks:
 - Key Estimation
+availability:
+  audio: public
+  annotations: public
+size: 84466071450
 stats:
   computed:
     mode: local
@@ -49,6 +53,7 @@ stats:
       logs: []
     annotation_errors: {}
 summary_hash: d34abc28d0035a5c52ce88f134f6a2623419f16fa80829b9d56cf59970a36f0f
+availability_hash: 5bdfed85127ea0f8881f2ea8b7c62b5cf4df0402a79918a1277b7afd581d658e
 bibtex: |-
   @inproceedings{meza2025multivox,
    author = {Meza, G. and Sepúlveda, M. and Roman, A. S. and Sigal Sefchovich, J. R. and Roman, I. R.},

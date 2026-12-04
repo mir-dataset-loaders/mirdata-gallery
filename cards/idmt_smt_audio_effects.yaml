@@ -7,6 +7,10 @@ annotations:
 - Instrument
 tasks:
 - Instrument Recognition
+availability:
+  audio: public
+  annotations: public
+size: 9712293624
 stats:
   computed:
     mode: local
@@ -41,6 +45,7 @@ stats:
       logs: []
     annotation_errors: {}
 summary_hash: 28ee222aae35a16e71654fdf9f79f4b0da36530fe1cad50b999c720ce78ca4a2
+availability_hash: 58c7a4046fa14634e79bfd2b91d4f4e8ce37469bd5fbfa754d3e9992b842cb8d
 bibtex: |-
   @dataset{stein_michael_2023_7544032,
     author       = {Stein, Michael},

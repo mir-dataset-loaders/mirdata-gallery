@@ -5,6 +5,10 @@ annotations:
 - Instrument
 tasks:
 - Instrument Recognition
+availability:
+  audio: public
+  annotations: public
+size: 12085800461
 stats:
   computed:
     mode: local
@@ -47,6 +51,7 @@ stats:
       logs: []
     annotation_errors: {}
 summary_hash: e147b359a9917e9b8b05e89fa0fa25200590d568f877e2db2936c8a6923130cf
+availability_hash: ac0619c8c5b23de437659f7fc5b6508bbfae00125743e561433a293dfd1d26ba
 bibtex: |-
   @dataset{juan_j_bosch_2014_1290750,
     author       = {Juan J. Bosch and Ferdinand Fuhrmann and Perfecto Herrera},

@@ -19,6 +19,10 @@ tasks:
 - Multi-pitch Estimation
 - Music Transcription
 - Tempo Estimation
+availability:
+  audio: public
+  annotations: public
+size: 14113268447
 stats:
   computed:
     mode: local
@@ -366,6 +370,7 @@ stats:
       logs: []
     annotation_errors: {}
 summary_hash: 0901d13895e793cba9f433faa1b198af24f411b8b73d689b91ec17ccd06e0fac
+availability_hash: fcc9c72ec104f181a43bec695efe97efe9f07d535329c186814e65a313a59135
 bibtex: |-
   @inproceedings{xi2018guitarset,
   title={GuitarSet: A Dataset for Guitar Transcription},

@@ -4,6 +4,10 @@ summary: Da-TACOS includes 25,000 songs with pre-extracted features and metadata
   and work titles, artists, release years, and whether songs are instrumental.
 annotations: []
 tasks: []
+availability:
+  audio: not available
+  annotations: public
+size: 62473617713
 stats:
   computed:
     mode: local
@@ -31,6 +35,7 @@ stats:
       logs: []
     annotation_errors: {}
 summary_hash: ef182b1e4504ba04386ceaa3815e3839f6f79d4e4d3021a05fe303c14b460e79
+availability_hash: 59264d63bfa77fb6b8f27ede8ecc566854edb561588e2e807b5dc8d5b2e3b22c
 bibtex: |-
   @inproceedings{yesiler2019,
       author = "Furkan Yesiler and Chris Tralie and Albin Correya and Diego F. Silva and Philip Tovstogan and Emilia G{'{o}}mez and Xavier Serra",

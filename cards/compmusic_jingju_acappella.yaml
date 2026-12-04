@@ -7,6 +7,10 @@ annotations:
 tasks:
 - Lyrics Transcription
 - Lyrics-to-Audio Alignment
+availability:
+  audio: public
+  annotations: public
+size: 1147264890
 stats:
   computed:
     mode: local
@@ -92,6 +96,7 @@ stats:
       logs: []
     annotation_errors: {}
 summary_hash: b8f54ccf8d21c2833e794b42d2e732ce72505b7b5401a2899bb1adea2a07444f
+availability_hash: c67507ef0a80557abd6231709c9ddcbba6cae61fc998d98adb4998c1474691f0
 bibtex: |-
   @dataset{rong_gong_2018_1323561,
     author       = {Rong Gong and

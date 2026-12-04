@@ -8,6 +8,10 @@ annotations:
 tasks:
 - Beat Tracking
 - Tempo Estimation
+availability:
+  audio: public
+  annotations: public
+size: 1324639826
 stats:
   computed:
     mode: local
@@ -251,6 +255,7 @@ stats:
       logs: []
     annotation_errors: {}
 summary_hash: bcc0cdc4e76b09b6ec66022b8b6a97457f526dfc5f1bee681710fc8b1b7f2a88
+availability_hash: 5c073a86228a6bd7729e81901cb9c5f7d6a85fd9d3850e88fd90507cf4004be3
 bibtex: |-
   @article{tzanetakis2002gtzan,
     title={GTZAN genre collection},

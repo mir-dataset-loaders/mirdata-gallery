@@ -132,7 +132,15 @@ def overview(data):
 
 
 def at_a_glance(data):
-    """The box of quick facts, with the annotation tags at the bottom. "—" marks a missing value."""
+    """The box of quick facts, with the annotation tags at the bottom.
+
+    Args:
+        data (dict): the card
+
+    Returns:
+        str: the box's HTML; "—" marks a missing value
+
+    """
     stats = data.get("stats") or {}
     audio = stats.get("audio") or {}
     tracks = track_count(stats)
@@ -149,6 +157,8 @@ def at_a_glance(data):
             license_text,
             f' data-license="{html.escape(license_text)}"',
         ),
+        glance_row("Availability", availability_text(data.get("availability"))),
+        glance_row("Size", size_text(data.get("size"))),
         glance_row("Tasks", ", ".join(data.get("tasks") or [])),
     ]
     rows = "\n".join(rows)
@@ -165,6 +175,24 @@ def at_a_glance(data):
 {tag_html or "—"}
 </div>
 </div>"""
+
+
+def availability_text(labels):
+    """The Availability row's value: "Audio: Not available · Annotations: Public".
+
+    Args:
+        labels (dict or None): the card's availability field
+
+    Returns:
+        str or None: the text; None when the card has no availability
+
+    """
+    if not labels:
+        return None
+    return " · ".join(
+        f"{part.capitalize()}: {labels[part].capitalize()}"
+        for part in ("audio", "annotations")
+    )
 
 
 def track_count(stats):
@@ -185,6 +213,7 @@ def combine_facts(data):
         "tracks": track_count(stats),
         "seconds": audio.get("total_seconds") or None,
         "sample_rates": audio.get("sample_rates") or None,
+        "size": data.get("size") or None,
         "tasks": data.get("tasks") or [],
         "notes": stats_notes(data.get("stats")),
     }
@@ -199,12 +228,47 @@ def glance_row(label, value, value_attributes=""):
 
 
 def duration(seconds):
-    """'6.7 hours' from one hour up, else '23.6 min'; None when unknown."""
+    """The Total duration row's value: '123,537 hours', '6.7 hours' or '23.6 min'.
+
+    Args:
+        seconds (float or None): the total duration
+
+    Returns:
+        str or None: whole hours with commas from 1,000 hours up, hours with
+            one decimal from one hour up, else minutes; None when unknown
+
+    """
     if not seconds:
         return None
-    if seconds >= 3600:
-        return f"{seconds / 3600:.1f} hours"
+    hours = seconds / 3600
+    if round(hours, 1) >= 1000:
+        return f"{hours:,.0f} hours"
+    if hours >= 1:
+        return f"{hours:.1f} hours"
     return f"{seconds / 60:.1f} min"
+
+
+SIZE_UNITS = ("B", "kB", "MB", "GB", "TB")
+
+
+def size_text(size):
+    """The Size row's value: '3.3 GB', in decimal units (1 kB = 1000 B).
+
+    Args:
+        size (int or None): the card's size field, in bytes
+
+    Returns:
+        str or None: the size in the largest unit that keeps it at 1 or more,
+            with one decimal; None when the card has no size
+
+    """
+    if not size:
+        return None
+    for unit in SIZE_UNITS:
+        if round(size, 1) < 1000 or unit == SIZE_UNITS[-1]:
+            break
+        size /= 1000
+    return f"{size:.1f} {unit}"
 
 
 def try_it(name, stats):

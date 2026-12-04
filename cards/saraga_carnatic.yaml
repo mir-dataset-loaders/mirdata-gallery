@@ -13,6 +13,10 @@ tasks:
 - Melody Extraction
 - Music Structure Analysis
 - Tempo Estimation
+availability:
+  audio: public
+  annotations: public
+size: 16202950780
 stats:
   computed:
     mode: local
@@ -290,6 +294,7 @@ stats:
       logs: []
     annotation_errors: {}
 summary_hash: f13197947240952f91c127eeb29bdcf752414699a30d9e746c4f3a6cb589640c
+availability_hash: 6eebe386aceb25827c49e99ced5a2d92e253e822903134d1b6b8813a0ca9d2ac
 bibtex: |-
   @dataset{bozkurt_b_2018_4301737,
     author       = {Bozkurt, B. and

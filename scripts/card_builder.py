@@ -31,16 +31,21 @@ def build_card(ds, stats=None):
 
     stats is the card's stats field, from generate_cards.update_stats() (new,
     kept from the old card, or None); annotations and tasks come from it.
-    summary and summary_hash are left None: the LLM summary is made from the
-    card's tasks, so generate_cards fills them in afterwards.
+    summary, summary_hash, availability and availability_hash are left None:
+    they come from the LLM, so generate_cards fills them in afterwards.
+    size (the dataset's size in bytes) is left None too: generate_cards keeps
+    the old card's size.
     """
     return {
         "name": ds.name,
         "summary": None,
         "annotations": annotations(stats),
         "tasks": tasks(ds, stats),
+        "availability": None,
+        "size": None,
         "stats": stats,
         "summary_hash": None,
+        "availability_hash": None,
         "bibtex": bibtex(ds),
         "license": license(ds),
     }

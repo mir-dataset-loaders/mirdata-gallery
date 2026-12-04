@@ -10,6 +10,10 @@ tasks:
 - Instrument Recognition
 - Melody Extraction
 - Music Transcription
+availability:
+  audio: on request
+  annotations: public
+size: 3334062618
 stats:
   computed:
     mode: local
@@ -129,6 +133,7 @@ stats:
       logs: []
     annotation_errors: {}
 summary_hash: 4753b010edd3ed5980585a44274ae14f9122e1867f67763badc475a900acca6b
+availability_hash: 65b1a2dadbcd45ea45485866e2a3d682f9721f01c262880d9d7bde5ec78dcdfa
 bibtex: |-
   @inproceedings{bittner2014medleydb,
       Author = {Bittner, Rachel M and Salamon, Justin and Tierney, Mike and Mauch, Matthias and Cannam, Chris and Bello, Juan P},

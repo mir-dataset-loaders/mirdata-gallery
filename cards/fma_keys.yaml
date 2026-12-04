@@ -6,6 +6,10 @@ annotations:
 - KeyData
 tasks:
 - Key Estimation
+availability:
+  audio: public
+  annotations: public
+size: 41047721044
 stats:
   computed:
     mode: local
@@ -101,6 +105,7 @@ stats:
       logs: []
     annotation_errors: {}
 summary_hash: 3f42ab2b8b448507b71a8cf9fedf3a3a06eefbe2cdcd249907fb1c54ca20151f
+availability_hash: edb46b790053c736dd711844a83bdc3556ed27c09e9a25dfea9e30f5f88bc4cb
 bibtex: |-
   @inproceedings{
           wong_fma_keys,

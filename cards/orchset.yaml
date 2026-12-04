@@ -8,6 +8,10 @@ annotations:
 tasks:
 - Instrument Recognition
 - Melody Extraction
+availability:
+  audio: public
+  annotations: public
+size: 375682595
 stats:
   computed:
     mode: local
@@ -59,6 +63,7 @@ stats:
       logs: []
     annotation_errors: {}
 summary_hash: 5fd777b6159959a0551cb299cd7130542bd8a9a10892b293aba16157576da5fc
+availability_hash: e7925e0f78ad673a23fe6f438304b316e8b37fa73e3b14b93a2197eb40f5db34
 bibtex: |-
   @article{bosch2016evaluation,
       title={Evaluation and combination of pitch estimation methods for melody extraction in symphonic classical music},
