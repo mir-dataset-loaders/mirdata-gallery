@@ -9,6 +9,7 @@ from card_builder import (
     build_card,
     clean_text,
     tasks,
+    license
 )
 from fake_dataset_loader import DATA_HOME
 
@@ -50,7 +51,7 @@ def test_build_card(ds):
     assert list(card) == FIELDS, "fields should come in card order"
     assert card["name"] == "fake_dataset", "name should be the dataset's name"
     license_info, bibtex = fake_dataset_loader.LICENSE_INFO, fake_dataset_loader.BIBTEX
-    assert card["license"] == license_info, "license should come from the loader"
+    assert card["license"] == "CC BY 4.0", "license should be parsed from the loader"
     assert card["bibtex"] == bibtex, "bibtex should come from the loader"
     types = ["BeatData", "ChordData"]
     assert card["annotations"] == types, "annotations should list the stats' types"
@@ -128,3 +129,28 @@ def test_clean_text():
         " should be removed"
     )
     assert clean_text(None) is None, "None should pass through"
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        (None, "Not specified"),
+        ("Unfortunately we couldn't find the license", "Unavailable"),
+        ("The audio is unavailable due to copyright issue", "Unavailable"),
+        ("Copyright restrictions apply", "Other"),
+        ("The MIT License (MIT)", "MIT"),
+        ("Submitted under terms described here", "Other"),
+        ("Creative Commons 0 license", "CC0 (Public Domain)"),
+        ("CC BY-NC-ND 4.0", "CC BY-NC-ND 4.0"),
+        ("Creative Commons Attribution Non Commercial Share Alike 4.0", "CC BY-NC-SA 4.0"),
+        ("Creative Commons Attribution Non Commercial 4.0", "CC BY-NC 4.0"),
+        ("Creative Commons Attribution Share Alike 4.0", "CC BY-SA 4.0"),
+        ("Creative Commons Attribution 4.0", "CC BY 4.0"),
+        ("Free of charge for research purposes", "Custom / Research only"),
+        ("A license not otherwise recognized", "Other"),
+    ],
+)
+
+def test_license(ds, raw, expected):
+    ds._license_info = raw
+    assert license(ds) == expected

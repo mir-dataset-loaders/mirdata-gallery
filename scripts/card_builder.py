@@ -7,6 +7,7 @@ clean_text tidies mirdata's text (license, bibtex, the loader docstring) for the
 """
 
 import textwrap
+import re
 
 # The MIR tasks each annotation type supports, by the names MIR papers use.
 # EventData (and baf's EventDataExtended) is too generic to name one.
@@ -50,9 +51,34 @@ def build_card(ds, stats=None):
         "license": license(ds),
     }
 
-
 def license(ds):
-    return clean_text(getattr(ds, "_license_info", "Not specified"))
+    """Return the dataset's license as a parsed gallery label."""
+    raw = clean_text(getattr(ds, "_license_info", "Not specified"))
+    if not raw:
+        return "Not specified"
+    text = raw.lower()
+    if any(term in text for term in ("not specified", "couldn't find", "unavailable")):
+        return "Unavailable"
+    if re.search(r"\bmit\b", text):
+        return "MIT"
+    if any(term in text for term in ("zero", "cc0", "creative commons 0", "public domain")):
+        return "CC0 (Public Domain)"
+    if "no derivatives" in text or "by-nc-nd" in text:
+        return "CC BY-NC-ND 4.0"
+    if any(term in text for term in ("non-commercial", "non commercial", "noncommercial")):
+        if any(term in text for term in ("share alike", "sharealike", "by-nc-sa")):
+            return "CC BY-NC-SA 4.0"
+        return "CC BY-NC 4.0"
+    if any(term in text for term in ("share alike", "sharealike", "by-sa")):
+        return "CC BY-SA 4.0"
+    if "creative commons" in text or "cc by" in text:
+        return "CC BY 4.0"
+    if any(
+        term in text
+        for term in ("free of charge", "research purposes", "pledge", "custom")
+    ):
+        return "Custom / Research only"
+    return "Other"
 
 
 def bibtex(ds):

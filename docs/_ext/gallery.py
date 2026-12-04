@@ -151,7 +151,6 @@ def at_a_glance(data):
         glance_row("Tracks", f"{tracks:,}" if tracks is not None else None),
         glance_row("Sample rate", ", ".join(audio.get("sample_rates") or {})),
         glance_row("Total duration", duration(audio.get("total_seconds"))),
-        # gallery.js replaces the full text with its short license label
         glance_row(
             "License",
             license_text,

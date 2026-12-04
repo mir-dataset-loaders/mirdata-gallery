@@ -57,6 +57,4 @@ bibtex: |-
     doi          = {10.5281/zenodo.7544032},
     url          = {https://doi.org/10.5281/zenodo.7544032}
   }
-license: |-
-  Creative Commons BY-NC-ND 4.0.
-  https://creativecommons.org/licenses/by-nc-nd/4.0/
+license: CC BY-NC-ND 4.0

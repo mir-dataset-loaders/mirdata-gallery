@@ -121,7 +121,4 @@ bibtex: |-
       number = {2},
       pages = {73-90},
       doi = {10.1162/COMJ_a_00180}}
-license: |-
-  The TONAS dataset is offered free of charge for internal non-commercial use only. You can not redistribute it nor
-  modify it. Dataset by COFLA team. Copyright © 2012 COFLA project, Universidad de Sevilla. Distribution rights granted
-  to Music Technology Group, Universitat Pompeu Fabra. All Rights Reserved.
+license: CC BY-NC 4.0
