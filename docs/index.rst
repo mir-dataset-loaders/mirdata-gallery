@@ -94,16 +94,15 @@ If you're looking for a kind of data, the filters on the left can help. Click a 
      - **Licenses** gives you a dataset with the selected licenses.
 
 
-Each group has its own switch. **AND** keeps only the datasets with everything you picked, and **OR** keeps those with at least one. The default for Annotation types is AND; tasks and licenses is OR.
 
-.. container:: landing-feature
+.. container:: landing-feature landing-feature-switches
 
-   .. figure:: img/and_or.png
+   .. figure:: img/and_or2.png
       :alt: and/or example screenshot
-      :width: 100%
 
    .. container:: landing-feature-text
 
+      **AND / OR:** Each filter has its own switch. **AND** keeps only the datasets with all annotations you picked, and **OR** keeps those with at least one. The default for Annotation types is AND; tasks and licenses is OR.
       With **AND**, every selected filter must match. With **OR**, at least one selected filter must match.
 
 
@@ -197,7 +196,7 @@ You may also see a note above the charts:
 - **"Computed from 80 of 100 tracks"** means some files weren't available, so the charts use the rest.
 - **"No statistics yet"** or **"Nothing to plot yet"** means the charts for this dataset aren't ready yet.
 
-Here's what each chart shows, grouped by annotation type. Charts marked *(estimated)* are worked out by the Gallery from the annotations, not given by the dataset:
+Click a heading below to open its chart descriptions. Charts marked *(estimated)* are worked out by the Gallery from the annotations, not given by the dataset:
 
 Audio
 ^^^^^
@@ -267,5 +266,7 @@ Instrument
 
 
 
-That's the whole tour. Enjoy exploring the datasets!
+.. container:: chart-guide-ending
+
+   That's the whole tour. Enjoy exploring the datasets!
 

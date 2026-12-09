@@ -1,7 +1,7 @@
 /* The About page (index.rst), the front page */
 
 .max-w-prose:has(section#about) {
-    max-width: 1200px;
+    max-width: 1000px;
 }
 
 /* "About" only names the browser tab and the header link; the first section has the visible heading */
@@ -110,6 +110,15 @@
     margin: 0;
 }
 
+#content .landing-feature-switches.container {
+    grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+}
+
+#content .landing-feature-switches img {
+    width: 100%;
+    max-width: 280px;
+}
+
 #content .landing-feature-text.container>p {
     margin: 0;
 }
@@ -125,8 +134,8 @@
     font-weight: 700;
 }
 
-/* The chart groups: each title is its annotation type's badge, as in the Gallery. They only label
-   the list here, not clickable. type-colours.css gives the colours; Audio stays silver */
+/* The chart groups: each title is its annotation type's badge, as in the Gallery.
+   type-colours.css gives the colours; Audio stays silver */
 #content section#about #read-the-charts>section>h4 {
     width: fit-content;
     margin: 0 0 4px;
@@ -138,6 +147,43 @@
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 0.9rem;
     font-weight: 500;
+}
+
+#content section#about #read-the-charts>section>h4>button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+#content section#about #read-the-charts>section>h4>button::after {
+    content: "+";
+    font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+#content section#about #read-the-charts>section>h4>button[aria-expanded="true"]::after {
+    content: "\2212";
+}
+
+#content section#about #read-the-charts>section>h4>button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+#content .chart-guide-ending.container {
+    max-width: none;
+    margin: 16px 0 0;
+    padding: 0;
+}
+
+#content .chart-guide-ending>p {
+    margin: 0;
 }
 
 /* Using Mirdata: the text beside the Python code, one above the other on a narrow screen */

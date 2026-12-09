@@ -74,5 +74,6 @@ html_js_files = [
     "js/combine-panel.js",
     "js/splitter.js",
     "js/panel.js",
-    "js/gallery.js",  # last: it runs the setups of the five above
+    "js/chart-guide.js",
+    "js/gallery.js",  # last: it runs the gallery setups
 ]
