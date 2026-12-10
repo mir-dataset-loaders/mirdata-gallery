@@ -98,7 +98,7 @@ The panel describes one dataset, from top to bottom:
 - **Annotation types:** click one to see only its charts, or ⌘/Ctrl-click to choose several. Click it again to bring everything back.
 - **Statistics:** charts of the audio and annotations, explained in the next section. The **⤢** button opens them larger, and **×**, Esc or a click outside closes them.
 - **BibTeX Citation:** open this to get the dataset's reference. If you use the data, please cite it. The people who made it will appreciate it.
-- **Try it with mirdata:** code you can copy. It picks a random track and lists the annotations it offers, with the type of each beside it. You'll need to download the dataset first, and the `mirdata documentation <https://mirdata.readthedocs.io>`_ shows you how.
+- **Try it with mirdata:** code you can copy. It picks a random track and lists the annotations it offers, with the type of each beside it. Foldable meter and tempo examples show how to calculate and plot those distributions from mirdata annotations. You'll need to download the dataset first, and the `mirdata documentation <https://mirdata.readthedocs.io>`_ shows you how.
 
 Read the charts
 ~~~~~~~~~~~~~~~
