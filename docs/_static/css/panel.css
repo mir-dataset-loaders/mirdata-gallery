@@ -220,6 +220,7 @@
 .gallery-cards-information>section .admonition {
     margin-top: 10px;
     margin-bottom: 8px;
+    padding: 0;
     border-radius: 8px;
     border: 1px solid #e2e8f0;
     background: #ffffff;
@@ -227,12 +228,27 @@
     overflow: hidden;
 }
 
+.gallery-cards-information>section .admonition .highlight-bibtex,
+.gallery-cards-information>section .admonition .try-mirdata {
+    margin: 0 14px 14px;
+}
+
+.gallery-cards-information>section .admonition .highlight-bibtex pre,
+.gallery-cards-information>section .admonition .try-mirdata pre {
+    margin: 0;
+}
+
 .gallery-cards-information>section .admonition .admonition-title {
+    height: 40px;
+    margin: 0;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
     background: #f8fafc !important;
     color: #334155 !important;
     font-size: 0.98rem;
     font-weight: 600;
-    padding: 9px 14px;
+    padding: 0 14px;
     border-radius: 7px;
     transition: background 0.15s ease;
 }
@@ -248,3 +264,4 @@
 .gallery-cards-information>section .toggle-button {
     color: #64748b !important;
 }
+

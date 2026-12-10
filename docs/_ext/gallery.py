@@ -116,6 +116,18 @@ def render_card(data, fallback_name):
 
 {textwrap.indent(try_it(name, data.get("stats")), "   ")}
 """
+    for title, plot_code in try_it_plots(data.get("stats")):
+        indented_plot = textwrap.indent(plot_code, "      ")
+        card += f"""
+.. admonition:: {title}
+   :class: dropdown
+
+   .. code-block:: python
+      :class: try-mirdata
+      :linenos:
+
+{indented_plot}
+"""
     return card
 
 
@@ -277,7 +289,8 @@ def try_it(name, stats):
     No download: it shows what a track gives access to. The lines are grouped
     by type (the order of the annotation tags), A–Z inside a type, each with
     its type as a comment, plus the part names (up to 6) when the
-    property holds several annotations. Without stats, only the track.
+    property holds several annotations.
+    Without stats, only the track.
     """
     lines = [
         "import mirdata",
@@ -299,6 +312,106 @@ def try_it(name, stats):
                 comment += f", one per: {', '.join(parts[:6])}{more}"
             lines.append(f"{code.ljust(width)}  # {comment}")
     return "\n".join(lines)
+
+
+def try_it_plots(stats):
+    """Foldable matplotlib examples for meter and tempo annotations."""
+    if not stats:
+        return []
+
+    annotations = (stats.get("annotations") or {}).get("annotations") or {}
+    entries = sorted(annotations.items())
+    plots = []
+
+    for prop, entry in entries:
+        if entry.get("type") == "BeatData":
+            meter_plot = [
+                "import matplotlib.pyplot as plt",
+                "meters = []",
+                "for track_id in dataset.track_ids:",
+                f"    beats = dataset.track(track_id).{prop}",
+                "    if beats is None or beats.positions is None:",
+                "        continue",
+                "    if beats.position_unit != \"bar_index\":",
+                "        continue",
+                "    lengths = []",
+                "    last = 0",
+                "    for position in beats.positions:",
+                "        position = int(position)",
+                "        if position <= 0:",
+                "            continue",
+                "        if last and position <= last:",
+                "            lengths.append(int(last))",
+                "        last = position",
+                "    if last:",
+                "        lengths.append(int(last))",
+                "    if lengths:",
+                "        meter = max(lengths, key=lengths.count)",
+                "        meters.append(meter)",
+                "meter_counts = {}",
+                "for meter in meters:",
+                "    meter_counts[meter] = meter_counts.get(meter, 0) + 1",
+                'plt.xticks(sorted(meter_counts))',
+                'plt.bar(meter_counts.keys(), meter_counts.values())',
+                'plt.xlabel("Meter (beats per bar)")',
+                'plt.ylabel("Tracks")',
+                'plt.title("Meter distribution")',
+                "plt.show()",
+            ]
+            plots.append(("Meter distribution", "\n".join(meter_plot)))
+            break
+
+    for prop, entry in entries:
+        if entry.get("type") == "TempoData":
+            tempo_plot = [
+                "import matplotlib.pyplot as plt",
+                "tempos = []",
+                "for track_id in dataset.track_ids:",
+                f"    tempo = dataset.track(track_id).{prop}",
+                "    if tempo is not None:",
+                "        tempos.extend(tempo.tempos)",
+                'plt.hist(tempos, bins=20)',
+                'plt.xlabel("Tempo (BPM)")',
+                'plt.ylabel("Annotations")',
+                'plt.title("Tempo distribution")',
+                "plt.show()",
+            ]
+            plots.append(("Tempo distribution", "\n".join(tempo_plot)))
+            break
+
+    for prop, entry in entries:
+        if entry.get("type") == "BeatData" and not any(
+            title == "Tempo distribution" for title, _ in plots
+        ):
+            tempo_plot = [
+                "import matplotlib.pyplot as plt",
+                "from statistics import median",
+                "tempos = []",
+                "for track_id in dataset.track_ids:",
+                f"    beats = dataset.track(track_id).{prop}",
+                "    if beats is None:",
+                "        continue",
+                "    times = beats.times",
+                "    if times is None or len(times) < 2:",
+                "        continue",
+                "    gaps = [b - a for a, b in zip(times, times[1:])]",
+                "    tempos.append(60 / median(gaps))",
+                'plt.hist(tempos, bins=20)',
+                'plt.xlabel("Tempo (BPM)")',
+                'plt.ylabel("Tracks")',
+                'plt.title("Tempo distribution")',
+                "plt.show()",
+            ]
+            plots.append(("Tempo distribution", "\n".join(tempo_plot)))
+            break
+    return plots
+
+
+def try_it_distribution(stats):
+    """Compatibility wrapper: return the first annotation plot."""
+    plots = try_it_plots(stats)
+    return plots[0][1].splitlines() if plots else None
+
 
 
 # --- Statistics --------------------------------------------------------------
