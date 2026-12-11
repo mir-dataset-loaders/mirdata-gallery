@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/mir-dataset-loaders/mirdata-gallery/actions/workflows/ci.yml/badge.svg)](https://github.com/mir-dataset-loaders/mirdata-gallery/actions/workflows/ci.yml)
 [![Docs](https://github.com/mir-dataset-loaders/mirdata-gallery/actions/workflows/pages.yml/badge.svg)](https://github.com/mir-dataset-loaders/mirdata-gallery/actions/workflows/pages.yml)
+[![License](https://img.shields.io/github/license/mir-dataset-loaders/mirdata-gallery)](LICENSE)
 
 **Mirdata Gallery** is an interactive web page for exploring the datasets in
 [mirdata](https://github.com/mir-dataset-loaders/mirdata) before you download them.
